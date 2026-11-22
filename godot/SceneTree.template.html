@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>シーンツリー | Godot Reference</title>
+  <style>
+    :root { color-scheme: light; --line: #ded2c5; --panel: rgba(255, 253, 249, .9); --accent: #c55c3b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 42px 0 64px clamp(22px, 4.5vw, 68px); background: radial-gradient(circle at 90% 0%, #f0dfcf 0, transparent 30%), #f6f2ec; color: #352e2a; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    header { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+    h1 { margin: 0 0 9px; color: #443830; font-size: clamp(27px, 4vw, 40px); font-weight: 680; letter-spacing: -.035em; }
+    p { margin: 0; color: #95887e; font-size: 14px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .actions button { border: 1px solid rgba(131, 95, 71, .18); border-radius: 9px; padding: 8px 13px; background: rgba(255, 255, 255, .72); color: #745d4f; font: inherit; font-size: 13px; cursor: pointer; box-shadow: 0 1px 2px rgba(77, 47, 29, .04); transition: all .18s ease; }
+    .actions button:hover { border-color: rgba(197, 92, 59, .34); background: #fff; color: #a64d32; box-shadow: 0 5px 16px rgba(99, 62, 40, .08); transform: translateY(-1px); }
+    #tree { padding: 25px 28px; border: 1px solid rgba(121, 89, 68, .13); border-radius: 16px; background: var(--panel); box-shadow: 0 1px 2px rgba(78, 48, 28, .04), 0 16px 48px rgba(78, 48, 28, .06); overflow: auto; backdrop-filter: blur(16px); }
+    ul { list-style: none; margin: 0; padding-left: 27px; }
+    #tree > ul { padding-left: 0; }
+    li { position: relative; min-width: 0; margin: 3px 0; }
+    li::before { content: ''; position: absolute; top: 0; bottom: 0; left: -14px; border-left: 1px solid var(--line); }
+    li:last-child::before { bottom: calc(100% - 19px); }
+    li::after { content: ''; position: absolute; top: 19px; left: -14px; width: 12px; border-top: 1px solid var(--line); }
+    #tree > ul > li::before, #tree > ul > li::after { display: none; }
+    .row { display: flex; align-items: center; width: max-content; min-width: 0; min-height: 38px; }
+    .toggle, .spacer { width: 22px; height: 22px; margin-right: 4px; flex: 0 0 auto; }
+    .toggle { display: grid; place-items: center; border: 1px solid #d4b8a7; border-radius: 6px; padding: 0; background: #fffaf5; color: #b75a3c; font: 16px/1 ui-monospace, monospace; cursor: pointer; box-shadow: 0 1px 2px rgba(92, 55, 31, .05); }
+    .toggle:hover { border-color: var(--accent); background: #fff; color: #913d25; }
+    .name { padding: 4px 8px; border-radius: 7px; letter-spacing: -.01em; }
+    .description { margin-left: 13px; color: #a1978f; font-size: 13px; font-weight: 400; white-space: normal; max-width: 900px; line-height: 1.65; }
+    .detail-toggle { display: grid; place-items: center; width: 18px; height: 18px; margin-left: 12px; flex: 0 0 auto; border: 1px solid #dbc5b7; border-radius: 50%; padding: 0; background: #fff; color: #bd6b42; font: 13px/1 ui-monospace, monospace; cursor: pointer; transition: all .16s ease; }
+    .detail-toggle:hover { border-color: #c55c3b; color: #963f27; box-shadow: 0 2px 7px rgba(99, 62, 40, .1); }
+    .details { width: calc(100% - 39px); max-width: calc(100% - 39px); min-width: 0; min-height: 38px; margin: 3px 0 9px 39px; border-left: 2px solid #ead2c3; border-radius: 0 8px 8px 0; background: rgba(249, 239, 231, .55); overflow: hidden; }
+    .details[hidden] { display: none; }
+    .details-inner { width: 100%; min-width: 0; padding: 15px 18px 18px; }
+    .details-meta, .details-empty { color: #9c8b80; font-size: 12px; line-height: 1.6; }
+    .property-group { margin-top: 15px; }
+    .property-group:first-child { margin-top: 0; }
+    .property-group-title { margin: 0 0 7px; color: #9e4c34; font-size: 12px; font-weight: 700; letter-spacing: .025em; }
+    .property-table { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; overflow: hidden; border: 1px solid #eadfd6; border-radius: 9px; background: rgba(255, 255, 255, .7); font-size: 12px; }
+    .property-table th { padding: 7px 9px; background: #f7eee7; color: #90796b; text-align: left; font-weight: 650; }
+    .property-table td { padding: 7px 9px; border-top: 1px solid #eee4dc; color: #756960; vertical-align: top; overflow-wrap: anywhere; }
+    .property-table .property-name { color: #ad4c31; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-weight: 600; }
+    .property-table .property-type { color: #9a674f; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
+    .property-table th:nth-child(1) { width: 19%; }
+    .property-table th:nth-child(2) { width: 29%; }
+    .property-table th:nth-child(3) { width: 11%; }
+    .property-table th:nth-child(4) { width: 17%; }
+    .property-table th:nth-child(5) { width: 24%; }
+    .details-footer { display: flex; justify-content: flex-end; margin-top: 14px; }
+    .details-close { border: 1px solid #d9b9a7; border-radius: 8px; padding: 7px 13px; background: rgba(255, 255, 255, .86); color: #a65338; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; transition: all .16s ease; }
+    .details-close:hover { border-color: #c55c3b; background: #fff; color: #8f3d27; box-shadow: 0 3px 10px rgba(99, 62, 40, .09); }
+    .usage-title { margin: 0 0 8px; color: #9e4c34; font-size: 14px; font-weight: 700; }
+    .usage-text { margin: 0 0 13px; color: #756960; font-size: 13px; line-height: 1.75; }
+    .usage-elements { width: 100%; margin-bottom: 14px; border-collapse: separate; border-spacing: 0; overflow: hidden; border: 1px solid #eadfd6; border-radius: 9px; background: rgba(255, 255, 255, .72); font-size: 12px; }
+    .usage-elements th, .usage-elements td { padding: 8px 10px; text-align: left; }
+    .usage-elements th { background: #f7eee7; color: #90796b; }
+    .usage-elements td { border-top: 1px solid #eee4dc; color: #756960; }
+    .usage-elements td:first-child { color: #ad4c31; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-weight: 600; }
+    .code-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .code-card { min-width: 0; }
+    .code-label { margin-bottom: 5px; color: #9e4c34; font-size: 11px; font-weight: 700; }
+    .code-card pre { margin: 0; padding: 11px 12px; border: 1px solid #eadfd6; border-radius: 9px; background: #fffaf6; color: #74584a; font: 12px/1.6 ui-monospace, "SFMono-Regular", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .branch > .row .name { color: #ad4c31; background: #fff1e8; font-weight: 650; }
+    .leaf > .row .name { color: #bd6b42; font-weight: 560; }
+    li > ul[hidden] { display: none; }
+    .count { margin-left: 6px; color: #c89b82; font-size: 11px; font-weight: 500; }
+    body.large-text .row { min-height: 45px; }
+    body.large-text .name { font-size: 18px; }
+    body.large-text .description { font-size: 15px; }
+    body.large-text .detail-toggle { width: 21px; height: 21px; font-size: 15px; }
+    body.large-text .toggle { width: 26px; height: 26px; font-size: 18px; }
+    body.large-text .count { font-size: 13px; }
+    body.large-text .actions button, body.large-text p { font-size: 15px; }
+    body.large-text .details-inner { padding: 18px 21px 21px; }
+    body.large-text .details-meta, body.large-text .details-empty { font-size: 14px; }
+    body.large-text .property-group-title { margin-bottom: 9px; font-size: 14px; }
+    body.large-text .property-table { font-size: 15px; }
+    body.large-text .property-table th, body.large-text .property-table td { padding: 9px 11px; }
+    body.large-text .details-close { padding: 9px 16px; font-size: 14px; }
+    body.large-text .usage-title { font-size: 16px; }
+    body.large-text .usage-text, body.large-text .usage-elements, body.large-text .code-card pre { font-size: 15px; }
+    body.large-text .code-label { font-size: 13px; }
+    @media (max-width: 700px) { header { align-items: start; flex-direction: column; } body { padding: 20px 0 20px 12px; } #tree { padding: 15px 12px; } .details { width: calc(100% - 26px); max-width: calc(100% - 26px); margin-left: 26px; overflow-x: auto; } .property-table { min-width: 720px; } .code-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>シーンツリー</h1><p>Godot クラスの継承構造（全 <span id="total"></span> クラス）</p></div>
+    <div class="actions"><button id="expand">すべて開く</button><button id="collapse">すべて閉じる</button></div>
+  </header>
+  <div id="tree" aria-label="Godot クラスツリー"></div>
+  <script>
+    const classTree = /*__CLASS_TREE__*/;
+    const total = /*__TOTAL__*/;
+    const descriptions = /*__DESCRIPTIONS__*/;
+    const inspectorData = /*__INSPECTOR_DATA__*/;
+    const expansionStorageKey = 'godot-reference-tree-expansion';
+    let expansionState = {};
+
+    try {
+      expansionState = JSON.parse(localStorage.getItem(expansionStorageKey) || '{}');
+    } catch (_) {
+      expansionState = {};
+    }
+
+    function saveExpansionState() {
+      try {
+        localStorage.setItem(expansionStorageKey, JSON.stringify(expansionState));
+      } catch (_) {
+        // ローカルファイルで保存が禁止されているブラウザでも開閉機能は継続する。
+      }
+    }
+
+    const exactParameterDescriptions = {
+      position: '位置。', rotation: '回転角度。', rotation_degrees: '度数で表した回転角度。',
+      scale: '各軸の拡大率。', skew: '傾斜角度。', transform: '位置・回転・拡大をまとめた変換。',
+      global_position: 'グローバル座標での位置。', global_rotation: 'グローバル座標での回転。',
+      global_scale: 'グローバル座標での拡大率。', global_transform: 'グローバル座標での変換。',
+      visible: '表示するか。', visibility_layer: '表示対象を決める可視レイヤー。',
+      modulate: '子を含む描画色の乗算値。', self_modulate: '自身だけに適用する描画色。',
+      show_behind_parent: '親より背面に描画するか。', top_level: '親の変換を受けず独立して動作するか。',
+      name: 'オブジェクトまたはノードの名前。', owner: 'シーン保存時の所有ノード。',
+      unique_name_in_owner: '所有シーン内で一意な名前として参照可能にするか。',
+      scene_file_path: '元となるシーンファイルのパス。', editor_description: 'エディターに表示する補足説明。',
+      process_mode: '処理コールバックを実行する条件。', process_priority: '通常処理を実行する優先順位。',
+      process_physics_priority: '物理処理を実行する優先順位。', process_thread_group: '処理を実行するスレッドグループ。',
+      length: '長さ。', width: '幅。', height: '高さ。', depth: '奥行き。', size: '大きさ。',
+      radius: '半径。', diameter: '直径。', extents: '中心から各端までの距離。',
+      color: '表示または処理に使用する色。', background_color: '背景色。',
+      enabled: '機能を有効にするか。', disabled: '機能を無効にするか。',
+      mode: '動作モード。', type: '種類。', value: '設定値。', amount: '生成数または適用量。',
+      min_value: '設定可能な最小値。', max_value: '設定可能な最大値。', step: '値を変更する刻み幅。',
+      ratio: '全体に対する比率。', factor: '効果へ掛ける係数。', multiplier: '値に掛ける倍率。',
+      speed: '動作速度。', velocity: '移動速度と方向。', angular_velocity: '回転速度。',
+      acceleration: '速度の変化量。', mass: '物理演算で使用する質量。', weight: '重み。',
+      gravity_scale: '重力へ掛ける倍率。', gravity: '適用する重力。', friction: '接触面の摩擦係数。',
+      bounce: '衝突時の反発係数。', damping: '時間経過による減衰量。',
+      linear_damp: '直線速度の減衰量。', angular_damp: '回転速度の減衰量。',
+      collision_layer: '自身が所属する衝突レイヤー。', collision_mask: '衝突を検出する対象レイヤー。',
+      layer: '所属または描画に使用するレイヤー。', mask: '対象を選別するビットマスク。',
+      offset: '基準位置からのずれ。', angle: '角度。', direction: '向き。', distance: '距離。',
+      range: '効果が届く範囲。', strength: '効果の強さ。', energy: '光や効果のエネルギー量。',
+      intensity: '効果の強度。', opacity: '不透明度。', transparency: '透明度の処理方法。',
+      lifetime: '生成されてから消えるまでの時間。', one_shot: '一度だけ実行するか。',
+      autoplay: '開始時に自動再生するか。', loop: '繰り返し再生するか。', paused: '一時停止しているか。',
+      stream: '再生または読み込みに使用するストリーム。', volume_db: 'デシベル単位の音量。',
+      pitch_scale: '再生音程と速度の倍率。', bus: '出力先のオーディオバス。',
+      text: '表示する文字列。', placeholder_text: '未入力時に表示する案内文字列。',
+      font: '文字描画に使用するフォント。', font_size: '文字の大きさ。',
+      horizontal_alignment: '水平方向の揃え方。', vertical_alignment: '垂直方向の揃え方。',
+      alignment: '内容の揃え方。', texture: '描画に使用するテクスチャ。', material: '描画に使用するマテリアル。',
+      mesh: '描画または判定に使用するメッシュ。', shape: '衝突や領域判定に使用する形状。',
+      resource_local_to_scene: 'シーンごとに固有のResourceとして複製するか。',
+      resource_name: 'Resourceを識別する名前。', resource_path: 'Resourceの保存元パス。',
+      script: '動作を追加するスクリプト。', metadata: '任意の追加データ。'
+    };
+
+    const parameterTerms = {
+      min: '最小', max: '最大', minimum: '最小', maximum: '最大', start: '開始', end: '終了',
+      left: '左', right: '右', top: '上', bottom: '下', front: '前', back: '後ろ',
+      x: 'X軸', y: 'Y軸', z: 'Z軸', horizontal: '水平', vertical: '垂直',
+      local: 'ローカル', global: 'グローバル', world: 'ワールド', parent: '親', child: '子',
+      position: '位置', rotation: '回転', scale: '拡大率', size: '大きさ', length: '長さ',
+      width: '幅', height: '高さ', depth: '奥行き', radius: '半径', offset: 'ずれ',
+      angle: '角度', direction: '方向', distance: '距離', speed: '速度', velocity: '速度',
+      color: '色', alpha: '透明度', opacity: '不透明度', value: '値', amount: '量', count: '数',
+      time: '時間', delay: '遅延', duration: '継続時間', interval: '間隔', frequency: '周波数',
+      layer: 'レイヤー', mask: 'マスク', priority: '優先順位', order: '順序', index: '番号',
+      texture: 'テクスチャ', material: 'マテリアル', mesh: 'メッシュ', shape: '形状', image: '画像',
+      font: 'フォント', text: '文字列', audio: '音声', volume: '音量', pitch: '音程',
+      animation: 'アニメーション', frame: 'フレーム', physics: '物理', collision: '衝突',
+      navigation: 'ナビゲーション', input: '入力', mouse: 'マウス', camera: 'カメラ', light: 'ライト',
+      shadow: '影', environment: '環境', resource: 'リソース', file: 'ファイル', path: 'パス',
+      name: '名前', id: '識別子', target: '対象', source: '入力元', mode: 'モード', type: '種類',
+      process: '処理', thread: 'スレッド', focus: 'フォーカス', accessibility: 'アクセシビリティ',
+      group: 'グループ', auto: '自動', description: '説明', translate: '翻訳', visibility: '可視性',
+      nodes: 'ノード', neighbor: '隣接要素', anchor: 'アンカー', pivot: 'ピボット', modulate: '変調色',
+      interpolation: '補間', flags: 'フラグ', filter: 'フィルター', messages: 'メッセージ',
+      level: 'レベル', custom: 'カスタム', clip: 'クリップ', use: '使用', scene: 'シーン',
+      behavior: '動作', tooltip: 'ツールチップ', show: '表示', grow: '拡張', context: 'コンテキスト',
+      recursive: '再帰', layout: 'レイアウト', theme: 'テーマ', repeat: '繰り返し', relative: '相対',
+      oversampling: 'オーバーサンプリング', sort: '並び順', children: '子要素', behind: '背面',
+      self: '自身', margin: '余白', angular: '角度', scroll: 'スクロール', shortcut: 'ショートカット',
+      range: '範囲', limit: '制限', edit: '編集', linear: '直線', pass: 'パス', force: '力',
+      basis: '基底', default: '既定', only: '限定', by: '基準', with: '併用', as: '扱い', to: '対象'
+    };
+
+    function parameterSubject(parts) {
+      if (!parts.length) return '';
+      return parts.map(part => parameterTerms[part] || part).join('');
+    }
+
+    function parameterDescription(property) {
+      const fullName = String(property.name || '');
+      const simpleName = fullName.split('/').pop();
+      if (exactParameterDescriptions[simpleName]) return exactParameterDescriptions[simpleName];
+      const parts = simpleName.split('_').filter(Boolean);
+      const last = parts.at(-1) || simpleName;
+      const subject = parameterSubject(parts.slice(0, -1));
+      const subjectWithNo = subject ? `${subject}の` : '';
+
+      if (last === 'enabled' || last === 'enable') return `${subject || '機能'}を有効にするか。`;
+      if (last === 'disabled' || last === 'disable') return `${subject || '機能'}を無効にするか。`;
+      if (last === 'mode') return `${subjectWithNo}動作モード。`;
+      if (last === 'type') return `${subjectWithNo}種類。`;
+      if (last === 'size') return `${subjectWithNo}大きさ。`;
+      if (last === 'length') return `${subjectWithNo}長さ。`;
+      if (last === 'width') return `${subjectWithNo}幅。`;
+      if (last === 'height') return `${subjectWithNo}高さ。`;
+      if (last === 'radius') return `${subjectWithNo}半径。`;
+      if (last === 'position') return `${subjectWithNo}位置。`;
+      if (last === 'offset') return `${subjectWithNo}基準からのずれ。`;
+      if (last === 'rotation') return `${subjectWithNo}回転角度。`;
+      if (last === 'angle') return `${subjectWithNo}角度。`;
+      if (last === 'direction') return `${subjectWithNo}方向。`;
+      if (last === 'distance') return `${subjectWithNo}距離。`;
+      if (last === 'speed' || last === 'velocity') return `${subjectWithNo}速度。`;
+      if (last === 'color') return `${subjectWithNo}色。`;
+      if (last === 'opacity' || last === 'alpha') return `${subjectWithNo}透明度。`;
+      if (last === 'time' || last === 'duration') return `${subjectWithNo}時間。`;
+      if (last === 'delay') return `${subjectWithNo}開始までの遅延時間。`;
+      if (last === 'count') return `${subjectWithNo}個数。`;
+      if (last === 'amount') return `${subjectWithNo}適用量。`;
+      if (last === 'ratio') return `${subjectWithNo}比率。`;
+      if (last === 'factor' || last === 'scale' || last === 'multiplier') return `${subjectWithNo}倍率。`;
+      if (last === 'min' || last === 'minimum') return `${subjectWithNo}最小値。`;
+      if (last === 'max' || last === 'maximum') return `${subjectWithNo}最大値。`;
+      if (last === 'layer') return `${subjectWithNo}所属レイヤー。`;
+      if (last === 'mask') return `${subjectWithNo}対象を選ぶマスク。`;
+      if (last === 'path') return `${subjectWithNo}参照先のパス。`;
+      if (last === 'name') return `${subjectWithNo}名前。`;
+      if (last === 'id') return `${subjectWithNo}識別子。`;
+      if (last === 'texture') return `${subjectWithNo}テクスチャ。`;
+      if (last === 'material') return `${subjectWithNo}マテリアル。`;
+      if (last === 'resource') return `${subjectWithNo}リソース。`;
+      if (property.type === 'bool') return `${parameterSubject(parts) || simpleName}を使用するか。`;
+      return `${parameterSubject(parts) || simpleName}の設定。`;
+    }
+
+    const valueTypeDetails = {
+      AABB: { text: '3D空間の軸平行境界ボックスを表す値型です。位置と大きさから領域を定義します。', elements: [['position', 'Vector3', '最小側の角の位置。'], ['size', 'Vector3', '各軸方向の大きさ。'], ['end', 'Vector3', '反対側の角。position + sizeで求まります。']] },
+      Color: { text: 'RGBA形式の色を表す値型です。各成分は通常0.0から1.0で指定します。', elements: [['r', 'float', '赤成分。'], ['g', 'float', '緑成分。'], ['b', 'float', '青成分。'], ['a', 'float', 'アルファ成分。']] },
+      Plane: { text: '3D空間の無限平面を表す値型です。法線と原点からの距離で定義します。', elements: [['normal', 'Vector3', '平面の法線。'], ['d', 'float', '原点から平面までの符号付き距離。']] },
+      Rect2: { text: '2D空間の矩形領域を表す値型です。位置と大きさから領域を定義します。', elements: [['position', 'Vector2', '左上の位置。'], ['size', 'Vector2', '幅と高さ。'], ['end', 'Vector2', '右下の位置。position + sizeで求まります。']] },
+      Vector2: { text: '2次元の座標、方向、速度などを表す値型です。', elements: [['x', 'float', 'X軸成分。'], ['y', 'float', 'Y軸成分。']] },
+      Vector3: { text: '3次元の座標、方向、速度などを表す値型です。', elements: [['x', 'float', 'X軸成分。'], ['y', 'float', 'Y軸成分。'], ['z', 'float', 'Z軸成分。']] },
+      Quat: { text: 'Godot 3系のクォータニオン名です。4.7.2ではQuaternionを使用します。', elements: [['x', 'float', '虚部のX成分。'], ['y', 'float', '虚部のY成分。'], ['z', 'float', '虚部のZ成分。'], ['w', 'float', '実部。']] },
+      Transform: { text: 'Godot 3系の3D変換名です。4.7.2ではTransform3Dを使用します。', elements: [['basis', 'Basis', '回転と拡大縮小。'], ['origin', 'Vector3', '平行移動位置。']] },
+      Matrix3: { text: 'Godot 3系の3×3行列名です。4.7.2ではBasisを使用します。', elements: [['x', 'Vector3', 'X軸の基底ベクトル。'], ['y', 'Vector3', 'Y軸の基底ベクトル。'], ['z', 'Vector3', 'Z軸の基底ベクトル。']] },
+      Matrix32: { text: 'Godot 3系の2D変換名です。4.7.2ではTransform2Dを使用します。', elements: [['x', 'Vector2', 'X軸の基底ベクトル。'], ['y', 'Vector2', 'Y軸の基底ベクトル。'], ['origin', 'Vector2', '平行移動位置。']] },
+      NodePath: { text: 'シーンツリー内のノードやプロパティを指すパス値です。ノード名部分とサブネーム部分から構成されます。', elements: [['names', 'StringName[]', 'ノード階層を表す名前列。'], ['subnames', 'StringName[]', 'プロパティなどを表すサブネーム列。']] },
+      RID: { text: 'RenderingServerやPhysicsServerなどの内部リソースを参照する不透明な識別子です。内部要素へ直接アクセスせず、生成元サーバーのAPIへ渡して使用します。', elements: [] }
+    };
+
+    const containerExamples = {
+      Array: { text: '順序付きで複数の値を保持する可変長コンテナです。型付き配列にすると要素型を限定できます。', gd: 'var items: Array[String] = ["Sword", "Potion"]\nitems.append("Key")', cs: 'Godot.Collections.Array<string> items = new()\n{\n    "Sword", "Potion"\n};\nitems.Add("Key");' },
+      Dictionary: { text: 'キーと値の組を保持する連想コンテナです。キーを指定して値を取得・更新します。', gd: 'var stats: Dictionary = {"hp": 100, "mp": 50}\nstats["hp"] -= 10', cs: 'Godot.Collections.Dictionary<string, int> stats = new()\n{\n    { "hp", 100 }, { "mp", 50 }\n};\nstats["hp"] -= 10;' },
+      String: { text: 'Unicode文字列を保持する組み込み型です。連結、検索、分割、数値変換などを行えます。', gd: 'var message: String = "Hello, Godot!"\nprint(message.length())', cs: 'string message = "Hello, Godot!";\nGD.Print(message.Length);' },
+      bool: { text: '真偽値を保持する組み込み型です。条件分岐や機能の有効・無効に使用します。', gd: 'var enabled: bool = true\nif enabled:\n    print("有効")', cs: 'bool enabled = true;\nif (enabled)\n    GD.Print("有効");' },
+      int: { text: '符号付き整数を保持する組み込み型です。個数、番号、ビットフラグなどに使用します。', gd: 'var score: int = 100', cs: 'int score = 100;' },
+      float: { text: '小数を含む実数を保持する組み込み型です。時間、距離、割合などに使用します。', gd: 'var speed: float = 5.5', cs: 'float speed = 5.5f;' },
+      Nil: { text: '値が存在しないことを表します。GDScriptではnull、C#では参照型のnullとして扱います。', gd: 'var target = null', cs: 'Node? target = null;' },
+      ColorArray: { text: 'Godot 3系の色配列名です。4.7.2ではPackedColorArrayを使用します。', gd: 'var colors := PackedColorArray([Color.RED, Color.BLUE])', cs: 'Color[] colors = { Colors.Red, Colors.Blue };' },
+      IntArray: { text: 'Godot 3系の整数配列名です。4.7.2ではPackedInt32Arrayを使用します。', gd: 'var values := PackedInt32Array([1, 2, 3])', cs: 'int[] values = { 1, 2, 3 };' },
+      RawArray: { text: 'Godot 3系のバイト配列名です。4.7.2ではPackedByteArrayを使用します。', gd: 'var bytes := PackedByteArray([0, 127, 255])', cs: 'byte[] bytes = { 0, 127, 255 };' },
+      RealArray: { text: 'Godot 3系の実数配列名です。4.7.2ではPackedFloat32Arrayを使用します。', gd: 'var values := PackedFloat32Array([0.5, 1.0])', cs: 'float[] values = { 0.5f, 1.0f };' },
+      StringArray: { text: 'Godot 3系の文字列配列名です。4.7.2ではPackedStringArrayを使用します。', gd: 'var names := PackedStringArray(["Alice", "Bob"])', cs: 'string[] names = { "Alice", "Bob" };' },
+      Vector2Array: { text: 'Godot 3系のVector2配列名です。4.7.2ではPackedVector2Arrayを使用します。', gd: 'var points := PackedVector2Array([Vector2.ZERO, Vector2.ONE])', cs: 'Vector2[] points = { Vector2.Zero, Vector2.One };' },
+      Vector3Array: { text: 'Godot 3系のVector3配列名です。4.7.2ではPackedVector3Arrayを使用します。', gd: 'var points := PackedVector3Array([Vector3.ZERO, Vector3.ONE])', cs: 'Vector3[] points = { Vector3.Zero, Vector3.One };' }
+    };
+
+    const legacyClassNames = {
+      Area: 'Area3D', KinematicBody: 'CharacterBody3D', PhysicsBody: 'PhysicsBody3D', RigidBody: 'RigidBody3D', StaticBody: 'StaticBody3D', VehicleBody: 'VehicleBody3D',
+      ParrallaxBackground: 'Parallax2D', 'NavigationObstacle 3D': 'NavigationObstacle3D', TextureProgress: 'TextureProgressBar',
+      InputEventJoyButton: 'InputEventJoypadButton', InputEventJoyMotion: 'InputEventJoypadMotion', PackedPeer: 'PacketPeer',
+      GPUParticleesCollisionSphere3D: 'GPUParticlesCollisionSphere3D', SpatialPlayer: 'AudioStreamPlayer3D', SpatialSamplePlayer: 'AudioStreamPlayer3D', SpatialStreamPlayer: 'AudioStreamPlayer3D',
+      ColorArray: 'PackedColorArray', IntArray: 'PackedInt32Array', RawArray: 'PackedByteArray', RealArray: 'PackedFloat32Array',
+      StringArray: 'PackedStringArray', Vector2Array: 'PackedVector2Array', Vector3Array: 'PackedVector3Array'
+    };
+
+    const usageExamples = {
+      ConfigFile: ['設定ファイルをセクションとキーの組で読み書きします。', 'var config := ConfigFile.new()\nconfig.set_value("audio", "volume", 0.8)\nconfig.save("user://settings.cfg")', 'var config = new ConfigFile();\nconfig.SetValue("audio", "volume", 0.8);\nconfig.Save("user://settings.cfg");'],
+      RegEx: ['正規表現をコンパイルし、文字列の検索や置換に使用します。', 'var regex := RegEx.new()\nregex.compile("[0-9]+")\nvar result := regex.search("Level 42")', 'var regex = new RegEx();\nregex.Compile("[0-9]+");\nRegExMatch result = regex.Search("Level 42");'],
+      Expression: ['文字列で記述した式を解析し、値を計算します。外部入力を扱う場合は許可する内容を制限してください。', 'var expression := Expression.new()\nexpression.parse("a + b", ["a", "b"])\nvar result = expression.execute([2, 3])', 'var expression = new Expression();\nexpression.Parse("a + b", new[] { "a", "b" });\nVariant result = expression.Execute(new Variant[] { 2, 3 });'],
+      XMLParser: ['XMLを先頭から順に読み取り、現在の要素名・属性・内容を取得します。', 'var parser := XMLParser.new()\nparser.open("res://data.xml")\nwhile parser.read() == OK:\n    print(parser.get_node_name())', 'var parser = new XmlParser();\nparser.Open("res://data.xml");\nwhile (parser.Read() == Error.Ok)\n    GD.Print(parser.GetNodeName());'],
+      Time: ['日時、タイムゾーン、UNIX時刻、エンジン起動後の経過時間を取得します。', 'var unix_time := Time.get_unix_time_from_system()\nvar date := Time.get_date_dict_from_system()', 'double unixTime = Time.GetUnixTimeFromSystem();\nGodot.Collections.Dictionary date = Time.GetDateDictFromSystem();'],
+      ResourceLoader: ['ファイルパスを指定してResourceを読み込みます。大きなデータにはスレッド読み込みも利用できます。', 'var scene := load("res://player.tscn")\nvar player := scene.instantiate()', 'PackedScene scene = GD.Load<PackedScene>("res://player.tscn");\nNode player = scene.Instantiate();'],
+      ResourceSaver: ['Resourceをres://またはuser://以下のファイルへ保存します。', 'var resource := Resource.new()\nResourceSaver.save(resource, "user://data.tres")', 'var resource = new Resource();\nResourceSaver.Save(resource, "user://data.tres");'],
+      SurfaceTool: ['頂点、法線、UVなどをコードから追加し、ArrayMeshを組み立てます。', 'var tool := SurfaceTool.new()\ntool.begin(Mesh.PRIMITIVE_TRIANGLES)\ntool.set_uv(Vector2.ZERO)\ntool.add_vertex(Vector3.ZERO)\nvar mesh := tool.commit()', 'var tool = new SurfaceTool();\ntool.Begin(Mesh.PrimitiveType.Triangles);\ntool.SetUV(Vector2.Zero);\ntool.AddVertex(Vector3.Zero);\nArrayMesh mesh = tool.Commit();'],
+      InputMap: ['入力アクションを登録し、キーやボタンのイベントを割り当てます。通常はプロジェクト設定のInput Mapから編集します。', 'InputMap.add_action("dash")\nInputMap.action_add_event("dash", InputEventKey.new())', 'InputMap.AddAction("dash");\nInputMap.ActionAddEvent("dash", new InputEventKey());'],
+      ProjectSettings: ['プロジェクト設定をパス形式のキーで取得・変更します。', 'var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")', 'Variant gravity = ProjectSettings.GetSetting("physics/2d/default_gravity");'],
+      ClassDB: ['登録済みクラスの継承、メソッド、プロパティなどのメタ情報を調べます。', 'if ClassDB.class_exists("Node2D"):\n    print(ClassDB.get_parent_class("Node2D"))', 'if (ClassDB.ClassExists("Node2D"))\n    GD.Print(ClassDB.GetParentClass("Node2D"));'],
+      Geometry2D: ['2D図形の交差判定、切り抜き、三角形分割などを提供するユーティリティです。', 'var closest := Geometry2D.get_closest_point_to_segment(point, a, b)', 'Vector2 closest = Geometry2D.GetClosestPointToSegment(point, a, b);'],
+      Geometry3D: ['3D図形の交差判定、最近点計算、形状生成などを提供するユーティリティです。', 'var points := Geometry3D.segment_intersects_sphere(from, to, center, radius)', 'Vector3[] points = Geometry3D.SegmentIntersectsSphere(from, to, center, radius);'],
+      Marshalls: ['VariantやバイナリデータをBase64文字列などへ相互変換します。', 'var encoded := Marshalls.raw_to_base64(data)\nvar decoded := Marshalls.base64_to_raw(encoded)', 'string encoded = Marshalls.RawToBase64(data);\nbyte[] decoded = Marshalls.Base64ToRaw(encoded);']
+      , '@GDScript': ['GDScript全体で利用できる注釈、組み込み関数、定数をまとめた擬似クラスです。インスタンスは生成しません。', '@export var speed := 5.0\nprint(typeof(speed))', '[Export] public float Speed { get; set; } = 5.0f;\nGD.Print(Variant.Type.Float);']
+      , '@Global Scope': ['Godot全体で使用できるエラー定数、型定数、数学定数などをまとめた擬似クラスです。', 'if result != OK:\n    push_error("処理に失敗しました")', 'if (result != Error.Ok)\n    GD.PushError("処理に失敗しました");']
+    };
+
+    function addCodeExamples(parent, gdscript, csharp) {
+      if (!gdscript && !csharp) return;
+      const grid = document.createElement('div');
+      grid.className = 'code-grid';
+      [['GDScript', gdscript], ['C#', csharp]].forEach(([label, code]) => {
+        if (!code) return;
+        const card = document.createElement('div');
+        card.className = 'code-card';
+        const title = document.createElement('div');
+        title.className = 'code-label';
+        title.textContent = label;
+        const pre = document.createElement('pre');
+        pre.textContent = code;
+        card.append(title, pre);
+        grid.append(card);
+      });
+      parent.append(grid);
+    }
+
+    function renderSupplementalDetails(className, classData, parent) {
+      const heading = document.createElement('h3');
+      heading.className = 'usage-title';
+      heading.textContent = '使い方';
+      parent.append(heading);
+
+      const valueInfo = valueTypeDetails[className];
+      if (valueInfo) {
+        const text = document.createElement('p');
+        text.className = 'usage-text';
+        text.textContent = valueInfo.text;
+        parent.append(text);
+        if (valueInfo.elements.length) {
+          const table = document.createElement('table');
+          table.className = 'usage-elements';
+          table.innerHTML = '<thead><tr><th>要素</th><th>型</th><th>説明</th></tr></thead>';
+          const body = document.createElement('tbody');
+          valueInfo.elements.forEach(values => {
+            const row = document.createElement('tr');
+            values.forEach(value => { const cell = document.createElement('td'); cell.textContent = value; row.append(cell); });
+            body.append(row);
+          });
+          table.append(body);
+          parent.append(table);
+        }
+        return;
+      }
+
+      const container = containerExamples[className];
+      if (container) {
+        const text = document.createElement('p');
+        text.className = 'usage-text';
+        text.textContent = container.text;
+        parent.append(text);
+        addCodeExamples(parent, container.gd, container.cs);
+        return;
+      }
+
+      const replacement = legacyClassNames[className];
+      if (replacement) {
+        const text = document.createElement('p');
+        text.className = 'usage-text';
+        text.textContent = `${className}は旧バージョンの名称です。Godot 4.7.2では${replacement}を使用します。`;
+        parent.append(text);
+        addCodeExamples(parent, `var value := ${replacement}.new()`, `var value = new ${replacement}();`);
+        return;
+      }
+
+      const example = usageExamples[className];
+      if (example) {
+        const text = document.createElement('p');
+        text.className = 'usage-text';
+        text.textContent = example[0];
+        parent.append(text);
+        addCodeExamples(parent, example[1], example[2]);
+        return;
+      }
+
+      const text = document.createElement('p');
+      text.className = 'usage-text';
+      if (className.endsWith('Extension') || className.includes('Plugin')) {
+        text.textContent = 'このクラスを継承し、必要な仮想メソッドを実装してGodotまたはエディターの動作を拡張します。';
+        parent.append(text);
+        addCodeExamples(parent, `@tool\nextends ${className}\n\n# 必要な仮想メソッドを実装する`, `[Tool]\npublic partial class MyExtension : ${className}\n{\n    // 必要な仮想メソッドを実装する\n}`);
+      } else if (classData?.instantiable) {
+        text.textContent = 'インスペクターで設定するプロパティはなく、インスタンスを生成してメソッドを呼び出すコード中心のクラスです。';
+        parent.append(text);
+        addCodeExamples(parent, `var helper := ${className}.new()\n# helperのメソッドを呼び出す`, `var helper = new ${className}();\n// helperのメソッドを呼び出す`);
+      } else {
+        text.textContent = 'インスペクターで設定するプロパティはなく、エンジンが提供するインスタンスまたは静的APIをコードから利用します。';
+        parent.append(text);
+        addCodeExamples(parent, `# ${className}のメソッドをコードから呼び出す`, `// ${className}のメソッドをコードから呼び出す`);
+      }
+    }
+
+    function renderInspectorDetails(className, target) {
+      if (target.dataset.rendered === 'true') return;
+      target.dataset.rendered = 'true';
+      const inner = document.createElement('div');
+      inner.className = 'details-inner';
+      const classData = inspectorData.classes?.[className];
+
+      function appendCloseButton() {
+        const footer = document.createElement('div');
+        footer.className = 'details-footer';
+        const closeButton = document.createElement('button');
+        closeButton.className = 'details-close';
+        closeButton.type = 'button';
+        closeButton.textContent = '閉じる';
+        closeButton.setAttribute('aria-label', `${className}の詳細を閉じる`);
+        footer.append(closeButton);
+        inner.append(footer);
+        target.append(inner);
+      }
+
+      if (!classData?.available) {
+        renderSupplementalDetails(className, classData, inner);
+        appendCloseButton();
+        return;
+      }
+
+      const properties = classData.properties || [];
+      if (!properties.length) {
+        renderSupplementalDetails(className, classData, inner);
+        appendCloseButton();
+        return;
+      }
+
+      const grouped = new Map();
+      properties.forEach(property => {
+        const path = [property.category, property.group, property.subgroup].filter(Boolean).join(' › ') || '一般';
+        if (!grouped.has(path)) grouped.set(path, []);
+        grouped.get(path).push(property);
+      });
+
+      grouped.forEach((items, groupName) => {
+        const section = document.createElement('section');
+        section.className = 'property-group';
+        const heading = document.createElement('h3');
+        heading.className = 'property-group-title';
+        heading.textContent = groupName;
+        const table = document.createElement('table');
+        table.className = 'property-table';
+        table.innerHTML = '<thead><tr><th>パラメータ</th><th>説明</th><th>型</th><th>初期値</th><th>候補・制約</th></tr></thead>';
+        const body = document.createElement('tbody');
+        items.forEach(property => {
+          const row = document.createElement('tr');
+          [property.name, parameterDescription(property), property.type, property.default, property.hint_string || '—'].forEach((value, index) => {
+            const cell = document.createElement('td');
+            cell.textContent = value === '' ? '—' : String(value);
+            if (index === 0) cell.className = 'property-name';
+            if (index === 2) cell.className = 'property-type';
+            row.append(cell);
+          });
+          body.append(row);
+        });
+        table.append(body);
+        section.append(heading, table);
+        inner.append(section);
+      });
+      appendCloseButton();
+    }
+
+    function makeNode(node, depth = 0) {
+      const li = document.createElement('li');
+      li.dataset.nodeName = node.name;
+      const children = node.children || [];
+      li.className = children.length ? 'branch' : 'leaf';
+      const row = document.createElement('div');
+      row.className = 'row';
+      if (children.length) {
+        const button = document.createElement('button');
+        button.className = 'toggle';
+        button.type = 'button';
+        const isOpen = expansionState[node.name] !== false;
+        button.textContent = isOpen ? '−' : '+';
+        button.setAttribute('aria-label', `${node.name}を開閉`);
+        button.setAttribute('aria-expanded', String(isOpen));
+        row.append(button);
+      } else {
+        const spacer = document.createElement('span');
+        spacer.className = 'spacer';
+        row.append(spacer);
+      }
+      const label = document.createElement('span');
+      label.className = 'name';
+      label.textContent = node.name;
+      if (children.length) {
+        const count = document.createElement('span');
+        count.className = 'count';
+        count.textContent = children.length;
+        label.append(count);
+      }
+      row.append(label);
+      const detailButton = document.createElement('button');
+      detailButton.className = 'detail-toggle';
+      detailButton.type = 'button';
+      detailButton.textContent = '+';
+      detailButton.setAttribute('aria-label', `${node.name}の詳細を開閉`);
+      detailButton.setAttribute('aria-expanded', 'false');
+      row.append(detailButton);
+      const description = document.createElement('span');
+      description.className = 'description';
+      description.textContent = descriptions[node.name] || `${node.name}に関する機能を提供するGodotクラスです。`;
+      row.append(description);
+      li.append(row);
+      const details = document.createElement('div');
+      details.className = 'details';
+      details.hidden = true;
+      li.append(details);
+      if (children.length) {
+        const ul = document.createElement('ul');
+        ul.hidden = expansionState[node.name] === false;
+        children.forEach(child => ul.append(makeNode(child, depth + 1)));
+        li.append(ul);
+      }
+      return li;
+    }
+
+    const rootList = document.createElement('ul');
+    classTree.forEach(root => rootList.append(makeNode(root)));
+    document.querySelector('#tree').append(rootList);
+    document.querySelector('#total').textContent = total;
+
+    document.querySelector('#tree').addEventListener('click', event => {
+      const closeButton = event.target.closest('.details-close');
+      if (closeButton) {
+        const item = closeButton.closest('li');
+        const details = item.querySelector(':scope > .details');
+        const detailButton = item.querySelector(':scope > .row .detail-toggle');
+        details.hidden = true;
+        detailButton.textContent = '+';
+        detailButton.setAttribute('aria-expanded', 'false');
+        return;
+      }
+      const detailButton = event.target.closest('.detail-toggle');
+      if (detailButton) {
+        const details = detailButton.closest('li').querySelector(':scope > .details');
+        renderInspectorDetails(detailButton.closest('li').dataset.nodeName, details);
+        details.hidden = !details.hidden;
+        detailButton.textContent = details.hidden ? '+' : '−';
+        detailButton.setAttribute('aria-expanded', String(!details.hidden));
+        return;
+      }
+      const button = event.target.closest('.toggle');
+      if (!button) return;
+      const list = button.closest('li').querySelector(':scope > ul');
+      list.hidden = !list.hidden;
+      button.textContent = list.hidden ? '+' : '−';
+      button.setAttribute('aria-expanded', String(!list.hidden));
+      expansionState[button.closest('li').dataset.nodeName] = !list.hidden;
+      saveExpansionState();
+    });
+
+    function setAll(open) {
+      document.querySelectorAll('#tree li > ul').forEach(list => { list.hidden = !open; });
+      document.querySelectorAll('#tree .toggle').forEach(button => {
+        button.textContent = open ? '−' : '+';
+        button.setAttribute('aria-expanded', String(open));
+        expansionState[button.closest('li').dataset.nodeName] = open;
+      });
+      saveExpansionState();
+    }
+    document.querySelector('#expand').addEventListener('click', () => setAll(true));
+    document.querySelector('#collapse').addEventListener('click', () => setAll(false));
+
+    window.addEventListener('message', event => {
+      if (event.data?.type !== 'font-size') return;
+      document.body.classList.toggle('large-text', event.data.value === 'large');
+    });
+  </script>
+</body>
+</html>

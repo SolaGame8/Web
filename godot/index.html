@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <title>Godot Reference</title>
+  <style>
+    :root { color-scheme: light; --sidebar: 248px; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+    body { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); background: #f6f2ec; color: #342d29; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    aside { display: flex; flex-direction: column; padding: 30px 18px; border-right: 1px solid rgba(112, 86, 68, .14); background: rgba(239, 232, 222, .88); box-shadow: 8px 0 28px rgba(91, 61, 40, .045); backdrop-filter: blur(18px); }
+    h1 { margin: 0 10px 28px; color: #4a3d35; font-size: 17px; font-weight: 650; letter-spacing: -.01em; }
+    nav a { display: block; padding: 11px 13px; border-radius: 10px; color: #76675e; font-size: 14px; font-weight: 520; text-decoration: none; transition: background .18s ease, color .18s ease, box-shadow .18s ease; }
+    nav a:hover { color: #9f4e35; background: rgba(255, 255, 255, .58); }
+    nav a.active { color: #a5492e; background: rgba(255, 255, 255, .86); box-shadow: 0 1px 2px rgba(81, 53, 35, .06), 0 7px 22px rgba(81, 53, 35, .06); }
+    .font-settings { margin-top: auto; padding: 16px 9px 0; border-top: 1px solid rgba(112, 86, 68, .12); }
+    .font-settings-label { display: block; margin-bottom: 9px; color: #9a8b81; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+    .font-options { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 4px; border-radius: 10px; background: rgba(124, 91, 70, .08); }
+    .font-options button { border: 0; border-radius: 7px; padding: 7px 5px; background: transparent; color: #8a776b; font: inherit; font-size: 12px; cursor: pointer; transition: all .18s ease; }
+    .font-options button:hover { color: #a34c32; }
+    .font-options button.active { background: rgba(255, 255, 255, .9); color: #a5492e; box-shadow: 0 1px 4px rgba(81, 53, 35, .1); font-weight: 600; }
+    main { min-width: 0; min-height: 0; overflow: hidden; }
+    iframe { display: block; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 700px) {
+      :root { --sidebar: 150px; }
+      aside { padding: 18px 8px; }
+      h1 { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <h1>Godot Reference</h1>
+    <nav aria-label="ページ一覧">
+      <a class="active" href="SceneTree.html?v=20261122-8" target="content">シーンツリー</a>
+    </nav>
+    <div class="font-settings">
+      <span class="font-settings-label">フォントサイズ</span>
+      <div class="font-options" role="group" aria-label="フォントサイズ">
+        <button type="button" data-size="default" class="active">デフォルト</button>
+        <button type="button" data-size="large">大</button>
+      </div>
+    </div>
+  </aside>
+  <main><iframe name="content" src="SceneTree.html?v=20261122-8" title="リファレンス内容"></iframe></main>
+  <script>
+    document.querySelectorAll('nav a').forEach(link => link.addEventListener('click', () => {
+      document.querySelectorAll('nav a').forEach(item => item.classList.remove('active'));
+      link.classList.add('active');
+    }));
+    const contentFrame = document.querySelector('iframe[name="content"]');
+    const sizeButtons = document.querySelectorAll('.font-options button');
+    let fontSize = localStorage.getItem('godot-reference-font-size') || 'default';
+
+    function applyFontSize(size) {
+      fontSize = size;
+      localStorage.setItem('godot-reference-font-size', size);
+      sizeButtons.forEach(button => button.classList.toggle('active', button.dataset.size === size));
+      contentFrame.contentWindow?.postMessage({ type: 'font-size', value: size }, '*');
+    }
+
+    sizeButtons.forEach(button => button.addEventListener('click', () => applyFontSize(button.dataset.size)));
+    contentFrame.addEventListener('load', () => applyFontSize(fontSize));
+    applyFontSize(fontSize);
+  </script>
+</body>
+</html>
