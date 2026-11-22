@@ -155,8 +155,55 @@
       mesh: '描画または判定に使用するメッシュ。', shape: '衝突や領域判定に使用する形状。',
       resource_local_to_scene: 'シーンごとに固有のResourceとして複製するか。',
       resource_name: 'Resourceを識別する名前。', resource_path: 'Resourceの保存元パス。',
-      script: '動作を追加するスクリプト。', metadata: '任意の追加データ。'
+      script: '動作を追加するスクリプト。', metadata: '任意の追加データ。',
+      anchors_preset: 'Controlのアンカーを配置する基準パターン。',
+      layout_mode: '親要素に対して位置とサイズを決めるレイアウト方式。',
+      shadow_transmittance_bias: '半透明物体を通過する影の計算に加えるバイアス。',
+      unique_names: 'シーン内で一意として扱う名前の一覧。',
+      principal_inertia_axes: '剛体の主慣性軸を表す基底。',
+      roots: 'データ階層のルート要素の一覧。', joints: 'スケルトンを構成するジョイントの一覧。',
+      visibility_range_begin: '表示を開始するカメラからの距離。',
+      visibility_range_begin_margin: '表示開始距離の切り替えに使う余裕幅。',
+      visibility_range_end: '表示を終了するカメラからの距離。',
+      visibility_range_end_margin: '表示終了距離の切り替えに使う余裕幅。',
+      visibility_range_fade_mode: '表示距離の境界で使用するフェード方式。',
+      input_buffer_max_size: '受信バッファへ保持できる最大バイト数。',
+      output_buffer_max_size: '送信バッファへ保持できる最大バイト数。',
+      omni_shadow_mode: 'OmniLight3Dの影を描画する方式。',
+      create_animations: '読み込み時にアニメーションを生成するか。',
+      draw_skin: 'パーティクル軌跡をスキン付きメッシュとして描画するか。',
+      skeleton_path: '使用するSkeleton3Dへのパス。',
+      layer_mask: '処理対象とするレイヤーのビットマスク。',
+      cast_shadow: 'メッシュが影を落とす方式。',
+      turbulence_influence: '乱流がパーティクルの動きへ与える影響量。',
+      turbulence_initial_displacement: '乱流空間内の初期位置のずれ。',
+      hue_variation: 'パーティクルごとに変化させる色相の範囲。',
+      anim_speed: 'パーティクルアニメーションの再生速度。',
+      anim_offset: 'パーティクルアニメーションの開始位置。',
+      terrain_sets: 'TileSetに定義された地形セットの一覧。',
+      navigation_layers: 'TileSetに定義されたナビゲーションレイヤーの一覧。',
+      custom_data_layers: 'TileSetに定義されたカスタムデータレイヤーの一覧。',
+      occlusion_layers: 'TileSetに定義された遮蔽レイヤーの一覧。',
+      physics_layers: 'TileSetに定義された物理レイヤーの一覧。',
+      directional_velocity: '指定方向へ加える初速度。', orbit_velocity: '中心を周回する速度。',
+      radial_velocity: '中心から放射方向へ加える速度。',
+      initial_velocity: '生成時に与える初速度。', linear_accel: '進行方向へ加える加速度。',
+      radial_accel: '中心から放射方向へ加える加速度。', tangential_accel: '円周方向へ加える加速度。',
+      scale_over_velocity: '速度に応じてパーティクルの拡大率を変化させる設定。',
+      equilibrium_point: 'ばねが力を加えない平衡位置。', stiffness: 'ばねが元へ戻ろうとする強さ。',
+      bonemap: 'スケルトンのボーンと標準ボーン名の対応情報。',
+      accessors: 'glTFのアクセサーデータ一覧。', buffer_views: 'glTFバッファ内のデータ範囲一覧。',
+      buffers: 'glTFのバイナリバッファ一覧。', materials: 'glTFのマテリアル一覧。',
+      skins: 'glTFのスキン一覧。', cameras: 'glTFのカメラ一覧。', images: 'glTFの画像一覧。',
+      textures: 'glTFのテクスチャ一覧。', texture_samplers: 'glTFのテクスチャサンプラー一覧。',
+      use_named_skin_binds: 'スキンのバインドにボーン名を使用するか。',
+      godot_bone_node: 'Godot側で対応するボーンノード。', skin_root: 'スキン階層のルートノード。',
+      joints_original: '読み込み元に記録されていたジョイント一覧。',
+      major_version: 'glTF形式のメジャーバージョン。', minor_version: 'glTF形式のマイナーバージョン。',
+      godot_skin: 'Godotへ変換されたSkinリソース。', non_joints: 'ジョイントではないスケルトン要素の一覧。'
     };
+
+    const classPropertyDescriptions = /*__CLASS_PROPERTY_DESCRIPTIONS__*/;
 
     const parameterTerms = {
       min: '最小', max: '最大', minimum: '最小', maximum: '最大', start: '開始', end: '終了',
@@ -193,9 +240,33 @@
       return parts.map(part => parameterTerms[part] || part).join('');
     }
 
-    function parameterDescription(property) {
+    function parameterDescription(property, className) {
       const fullName = String(property.name || '');
       const simpleName = fullName.split('/').pop();
+      const descriptionClasses = [];
+      let descriptionClass = className;
+      while (descriptionClass) {
+        descriptionClasses.push(descriptionClass);
+        const classDescriptions = classPropertyDescriptions[descriptionClass];
+        const classDescription = classDescriptions?.[fullName] || classDescriptions?.[simpleName];
+        if (classDescription) return classDescription;
+        descriptionClass = inspectorData.classes?.[descriptionClass]?.parent || '';
+      }
+      for (const family of Object.values(classPropertyDescriptions._families || {})) {
+        if (!descriptionClasses.some(name => family.classes?.includes(name))) continue;
+        if (family.properties?.[fullName]) return family.properties[fullName];
+        if (family.properties?.[simpleName]) return family.properties[simpleName];
+        const inheritedDescriptions = classPropertyDescriptions[family.inherit_descriptions_from];
+        if (inheritedDescriptions?.[fullName]) return inheritedDescriptions[fullName];
+        if (inheritedDescriptions?.[simpleName]) return inheritedDescriptions[simpleName];
+      }
+      for (const rule of classPropertyDescriptions._patterns || []) {
+        if (!descriptionClasses.some(name => rule.classes?.includes(name))) continue;
+        const match = fullName.match(new RegExp(rule.pattern));
+        if (!match) continue;
+        const axis = ({ x: 'X軸', y: 'Y軸', z: 'Z軸' })[match[1]] || '';
+        return rule.description.replaceAll('{axis}', axis);
+      }
       if (exactParameterDescriptions[simpleName]) return exactParameterDescriptions[simpleName];
       const parts = simpleName.split('_').filter(Boolean);
       const last = parts.at(-1) || simpleName;
@@ -446,7 +517,7 @@
         const body = document.createElement('tbody');
         items.forEach(property => {
           const row = document.createElement('tr');
-          [property.name, parameterDescription(property), property.type, property.default, property.hint_string || '—'].forEach((value, index) => {
+          [property.name, parameterDescription(property, className), property.type, property.default, property.hint_string || '—'].forEach((value, index) => {
             const cell = document.createElement('td');
             cell.textContent = value === '' ? '—' : String(value);
             if (index === 0) cell.className = 'property-name';
