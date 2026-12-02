@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2026 ゲーム界隈ふりかえり</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Shippori+Mincho+B1:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  --bg:#0b0d1a; --bg2:#121530; --panel:#161a36; --panel2:#1c2144;
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16);
+  --ink:#f3f1ea; --ink2:#c3c3d3; --ink3:#8b8da6;
+  --gold:#f1cf7a; --gold2:#d9a845; --champ:#fff3cf;
+  --c-ai:#8fb4ff; --c-hw:#ffb067; --c-eng:#6fe0c0; --c-steam:#c3a2ff;
+  --c-indie:#ff8fb6; --c-clone:#ff6f6f; --c-biz:#b5bfcc; --c-rel:#f1cf7a; --c-buzz:#a7e07f;
+  --num:'Outfit',system-ui,sans-serif;
+  --jp:'Zen Kaku Gothic New',system-ui,sans-serif;
+  --min:'Shippori Mincho B1',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:120px}
+body{background:var(--bg);color:var(--ink);font-family:var(--jp);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.num{font-family:var(--num);font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+@media(max-width:600px){.wrap{padding:0 16px}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;
+  background:radial-gradient(1200px 700px at 70% 20%,#2a2160 0%,transparent 60%),radial-gradient(900px 600px at 10% 90%,#3a1f3f 0%,transparent 60%),var(--bg)}
+#sparkle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.eyebrow{font-family:var(--num);font-weight:500;letter-spacing:.32em;font-size:13px;color:var(--gold);text-transform:uppercase}
+.hero h1{font-family:var(--num);font-weight:800;font-size:clamp(120px,24vw,320px);line-height:.85;letter-spacing:-.04em;margin:18px 0 8px;
+  background:linear-gradient(180deg,#fff7dc 0%,#f1cf7a 45%,#b8842e 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 10px 40px rgba(241,207,122,.25))}
+.hero .ttl{font-family:var(--min);font-size:clamp(24px,3.6vw,44px);font-weight:800;letter-spacing:.06em}
+.hero .sub{color:var(--ink2);margin-top:14px;font-size:clamp(14px,1.5vw,17px);max-width:640px}
+.party-badge{display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:12px 22px 12px 14px;border:1px solid rgba(241,207,122,.4);border-radius:999px;background:rgba(241,207,122,.07)}
+.party-badge .d{font-family:var(--num);font-weight:800;font-size:28px;color:var(--gold);line-height:1}
+.party-badge .t{font-size:14px;color:var(--champ)}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--num);font-size:11px;letter-spacing:.3em;color:var(--ink3)}
+
+/* ---------- SECTION HEAD ---------- */
+section{padding:96px 0}
+.sh{display:flex;align-items:flex-end;gap:20px;margin-bottom:36px;flex-wrap:wrap}
+.sh .no{font-family:var(--num);font-weight:800;font-size:64px;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--gold)}
+.sh h2{font-size:clamp(24px,3vw,34px);font-weight:900;letter-spacing:.04em;line-height:1.3}
+.sh p{color:var(--ink3);font-size:14px;width:100%}
+
+/* ---------- STATS ---------- */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.stat{background:var(--bg2);padding:28px 26px}
+.stat .v{font-family:var(--num);font-weight:800;font-size:clamp(40px,5vw,60px);line-height:1;color:var(--champ)}
+.stat .v small{font-size:.38em;font-weight:500;color:var(--gold);margin-left:4px}
+.stat .k{margin-top:10px;font-size:14px;color:var(--ink2)}
+.stat .k b{color:var(--ink)}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.stats{grid-template-columns:1fr}}
+
+/* ---------- TOP 10 ---------- */
+.top{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:820px){.top{grid-template-columns:1fr}}
+.tc{position:relative;display:grid;grid-template-columns:76px 1fr;gap:18px;padding:22px 22px 22px 18px;border-radius:18px;background:linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s}
+.tc:hover{transform:translateY(-3px);border-color:rgba(241,207,122,.45)}
+.tc .rk{font-family:var(--num);font-weight:800;font-size:58px;line-height:.9;color:var(--gold);text-align:center}
+.tc .dt{font-family:var(--num);font-weight:700;font-size:13px;letter-spacing:.08em;color:var(--ink3)}
+.tc h3{font-size:18px;font-weight:900;line-height:1.45;margin:4px 0 6px}
+.tc p{font-size:13.5px;color:var(--ink2);line-height:1.65}
+.tc .bar{position:absolute;left:0;top:0;bottom:0;width:4px}
+
+/* ---------- NAV ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(11,13,26,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;flex-direction:column;gap:8px;padding-top:10px;padding-bottom:10px}
+.months,.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.months::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
+.months a{flex:0 0 auto;font-family:var(--num);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink3);padding:4px 10px;border-radius:8px;transition:.2s}
+.months a:hover{color:var(--ink)}
+.months a.on{background:var(--gold);color:#1a1406}
+.chip{flex:0 0 auto;font-family:var(--jp);font-size:12.5px;font-weight:700;border:1px solid var(--line2);background:transparent;color:var(--ink2);padding:4px 12px;border-radius:999px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* ---------- TIMELINE ---------- */
+.month{display:grid;grid-template-columns:200px 1fr;gap:32px;padding:56px 0;border-top:1px solid var(--line)}
+.month:first-child{border-top:none}
+.mhead{position:sticky;top:120px;align-self:start}
+.mhead .mn{font-family:var(--num);font-weight:800;font-size:120px;line-height:.82;letter-spacing:-.05em;color:var(--champ)}
+.mhead .me{font-family:var(--num);font-weight:500;font-size:13px;letter-spacing:.3em;color:var(--gold);margin-top:10px}
+.mhead .mc{font-size:12.5px;color:var(--ink3);margin-top:4px}
+@media(max-width:820px){.month{grid-template-columns:1fr;gap:16px;padding:40px 0}.mhead{position:static;display:flex;align-items:baseline;gap:14px}.mhead .mn{font-size:84px}}
+.items{display:flex;flex-direction:column;gap:12px}
+.it{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:18px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);position:relative}
+.it.l3{background:linear-gradient(135deg,#232755,#1a1d3d);border-color:rgba(241,207,122,.32)}
+.it.party{background:linear-gradient(135deg,#4a3410,#2a1f0d);border-color:var(--gold)}
+.it.hide{display:none}
+.it .dd{font-family:var(--num);font-weight:800;font-size:44px;line-height:.95;color:var(--ink)}
+.it .dd.x{font-size:18px;font-weight:700;color:var(--ink3);padding-top:8px;letter-spacing:.05em}
+.it.l3 .dd{color:var(--gold)}
+.it .dw{font-family:var(--num);font-size:11px;letter-spacing:.2em;color:var(--ink3);margin-top:4px}
+.it .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.tag{font-size:11.5px;font-weight:700;padding:1px 9px;border-radius:6px;background:rgba(255,255,255,.06);display:inline-flex;align-items:center;gap:6px}
+.tag i{width:7px;height:7px;border-radius:50%}
+.lv{font-size:11px;color:var(--gold);letter-spacing:.1em}
+.chk{font-size:11px;color:var(--ink3);border:1px dashed var(--line2);border-radius:6px;padding:0 6px}
+.it h4{font-size:17px;font-weight:900;line-height:1.5}
+.it.l3 h4{font-size:19px}
+.it p{font-size:14px;color:var(--ink2);margin-top:4px}
+.it p b{color:var(--ink);font-family:var(--num),var(--jp);font-weight:700}
+@media(max-width:520px){.it{grid-template-columns:64px 1fr;gap:12px;padding:16px}.it .dd{font-size:32px}}
+
+/* ---------- PRICE CHARTS ---------- */
+.charts{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:900px){.charts{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card.wide{grid-column:1/-1}
+.card h3{font-size:17px;font-weight:900}
+.card .cs{font-size:12.5px;color:var(--ink3);margin-top:2px}
+.card .big{display:flex;align-items:baseline;gap:12px;margin:14px 0 6px;flex-wrap:wrap}
+.card .big .from{font-family:var(--num);font-size:24px;font-weight:500;color:var(--ink3)}
+.card .big .arr{color:var(--ink3)}
+.card .big .to{font-family:var(--num);font-size:44px;font-weight:800;color:var(--champ);line-height:1}
+.card .big .pct{font-family:var(--num);font-size:16px;font-weight:700;color:var(--c-hw);border:1px solid rgba(255,176,103,.4);border-radius:8px;padding:0 8px}
+.chart svg{width:100%;height:auto;display:block;overflow:visible}
+.chart text{font-family:var(--num);fill:var(--ink3);font-size:12px}
+.chart .lab{fill:var(--ink);font-weight:700}
+.src{font-size:11.5px;color:var(--ink3);margin-top:10px}
+#tip{position:fixed;pointer-events:none;z-index:99;background:#fff;color:#111;font-size:13px;padding:6px 10px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.4);opacity:0;transition:opacity .12s;font-family:var(--num),var(--jp);font-weight:500;white-space:nowrap}
+
+/* ---------- YEAR-ROUND ---------- */
+.yr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:900px){.yr{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.yr{grid-template-columns:1fr}}
+.yc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.yc h4{font-size:16px;font-weight:900;margin:6px 0 4px;line-height:1.5}
+.yc p{font-size:13.5px;color:var(--ink2)}
+.yc .talk{margin-top:10px;font-size:13px;color:var(--gold)}
+
+/* ---------- FOOTER ---------- */
+footer{padding:96px 0 120px;text-align:center;background:radial-gradient(800px 400px at 50% 100%,#3b2a10 0%,transparent 70%)}
+footer .cd{font-family:var(--num);font-weight:800;font-size:clamp(72px,14vw,160px);line-height:1;background:linear-gradient(180deg,#fff7dc,#d9a845);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer .cl{font-family:var(--min);font-size:clamp(20px,2.6vw,30px);font-weight:800;margin-top:10px}
+footer .note{color:var(--ink3);font-size:12px;margin-top:40px;line-height:1.9}
+
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <canvas id="sparkle"></canvas>
+  <div class="wrap">
+    <div class="eyebrow">Indie Game Dev · Year in Review</div>
+    <h1>2026</h1>
+    <div class="ttl">ゲーム界隈、ネットが騒いだ一年。</div>
+    <p class="sub">AIの暴走、ブループリント廃止、メモリ高騰、AI Slop、そしてカメレオン。<br>制作仲間とふりかえる、2026年のゲーム・AI・業界ニュース。</p>
+    <div class="party-badge"><span class="d">12.12</span><span class="t">忘年会 2026</span></div>
+  </div>
+  <div class="scroll-hint">SCROLL</div>
+</header>
+
+<section id="stats">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">01</span><h2>数字で見る 2026</h2></div>
+    <div class="stats rv">
+      <div class="stat"><div class="v"><span class="cu" data-to="29199">29,199</span><small>本+</small></div><div class="k">Steamの年間新作数。<b>10月時点で2025年1年分を超えた</b></div></div>
+      <div class="stat"><div class="v"><span class="cu" data-to="170">170</span><small>本/日</small></div><div class="k">11月末のSteam新作。<b>1年前は約70本</b>。丁寧な作品は10本ほど</div></div>
+      <div class="stat"><div class="v"><span class="cu" data-to="7000">7,000</span><small>本+</small></div><div class="k">10月のNextフェス参加数。<b>2月のNextフェスは中止に</b></div></div>
+      <div class="stat"><div class="v">×<span class="cu" data-to="5.4" data-dec="1">5.4</span></div><div class="k">米国の32GB DDR5最安値。<b>$80 → $432</b></div></div>
+      <div class="stat"><div class="v"><span class="cu" data-to="150">150</span><small>万円</small></div><div class="k">RTX 5090の国内月平均（10月）。<b>9月に100万円を突破</b></div></div>
+      <div class="stat"><div class="v"><span class="cu" data-to="1000">1,000</span><small>万本</small></div><div class="k">めっちゃカメレオン、<b>発売から約1ヶ月</b>で（報道により数字に幅あり）</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="top" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">02</span><h2>ネットが騒いだ TOP 12</h2><p>カードを押すと、その日の位置へ移動します</p></div>
+    <div class="top" id="topList"></div>
+  </div>
+</section>
+
+<nav class="nav" id="nav">
+  <div class="wrap">
+    <div class="months" id="monthNav"></div>
+    <div class="filters" id="filters"></div>
+  </div>
+</nav>
+
+<section id="timeline" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">03</span><h2>月別タイムライン</h2><p>★★★ 大炎上・大バズ ／ ★★ 話題 ／ ★ 界隈ネタ。「要確認」は報道で数字が割れているもの</p></div>
+    <div id="months"></div>
+  </div>
+</section>
+
+<section id="prices">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">04</span><h2>PCパーツ、毎月上がり続けた</h2><p>AIデータセンターがメモリを吸い尽くした一年。グラフにカーソルを合わせると数値が出ます</p></div>
+    <div class="charts">
+      <div class="card rv">
+        <h3>米国 32GB DDR5キットの最安値</h3>
+        <div class="cs">Tom's Hardware 価格トラッカーほか</div>
+        <div class="big"><span class="from">$80</span><span class="arr">→</span><span class="to">$429</span><span class="pct">×5.4</span></div>
+        <div class="chart" id="chDdr"></div>
+        <div class="src">DRAMチップ現物（DDR4 1Gx8）も $12.18 → $44.36（+264%）</div>
+      </div>
+      <div class="card rv">
+        <h3>RTX 5090 国内の月平均価格</h3>
+        <div class="cs">価格.com系の月平均（macha795調べ）</div>
+        <div class="big"><span class="from">70万</span><span class="arr">→</span><span class="to">150万</span><span class="pct">10月ピーク</span></div>
+        <div class="chart" id="ch5090"></div>
+        <div class="src">1〜6月は「60万円台後半〜70万円台後半」を代表値で表示</div>
+      </div>
+      <div class="card rv">
+        <h3>米国グラボ：定価からの上がり幅</h3>
+        <div class="cs">Black Friday週の最安値 vs MSRP（Tom's Hardware 価格指数）</div>
+        <div class="chart" id="chGpu"></div>
+      </div>
+      <div class="card rv">
+        <h3>ハードもつられて値上げ</h3>
+        <div class="cs">ゲーム機・PC・SSD</div>
+        <div class="chart" id="chHard"></div>
+        <div class="src">Phison CEO「2026年分の生産はすべて売約済み、2027年まで続く」／Kioxia幹部「安い1TB SSDの時代は終わった」</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="yearround" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">05</span><h2>一年中ずっと話題だったこと</h2></div>
+    <div class="yr" id="yrList"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="eyebrow">Countdown</div>
+    <div class="cd num" id="cd">12.12</div>
+    <div class="cl">おつかれさまでした。来年も、作ろう。</div>
+    <p class="note">出典：各ニュースサイト・ゲームニュース系YouTube動画タイトルなどから集計（資料Claude／ニュースメモ_2026.txt）。<br>「要確認」の数字は報道によって差があります。国内の情報流出は被害企業名を伏せています。</p>
+  </div>
+</footer>
+
+<div id="tip"></div>
+
+<script>
+const CATS = {
+  ai:   {n:'AI',          c:'var(--c-ai)'},
+  clone:{n:'AIクローン',   c:'var(--c-clone)'},
+  eng:  {n:'エンジン',     c:'var(--c-eng)'},
+  steam:{n:'Steam・ストア', c:'var(--c-steam)'},
+  indie:{n:'インディー',   c:'var(--c-indie)'},
+  hw:   {n:'ハード・価格', c:'var(--c-hw)'},
+  biz:  {n:'業界・炎上',   c:'var(--c-biz)'},
+  rel:  {n:'発売',        c:'var(--c-rel)'},
+};
+
+// d: "MM.DD" or null (月内)
+const NEWS = [
+ // 1月
+ {m:1,d:'01.22',c:'rel',l:1,t:'アークナイツ：エンドフィールド 配信開始',s:'事前登録3,500万人超えの大型3DストラテジーRPG。PC / PS5 / スマホで世界同時配信'},
+ {m:1,d:'01.29',c:'ai',l:3,id:'genie',t:'Google「Genie 3」一般公開 → ゲーム株が暴落',s:'テキストからリアルタイムで3D世界を生成。<b>Unity株が1日で約-22%</b>、Roblox・Take-Twoも二桁下落。マリオやゼルダっぽい世界を作る人が続出し、後に警告が出るように'},
+ {m:1,c:'biz',l:3,id:'crowd',t:'大手YouTuberのクラファンゲーム、5000万円集めてほぼ未開発と判明',s:'チームは解散、資金はほぼ使い切り、残されたデータを開く技術もない。「詐欺的と評価せざるを得ない」と調査動画が<b>86万</b>再生。年間を通して尾を引いた'},
+ {m:1,c:'biz',l:1,t:'「難易度設定は開発者の怠慢」議論',s:'SNSで開発者とプレイヤーが真っ二つに'},
+ // 2月
+ {m:2,d:'02.04',c:'indie',l:1,t:'映画『8番出口』BD/DVD発売',s:'4月に北米公開、8月に金曜ロードショーで地上波初放送。ゲームは9月に全世界300万本突破'},
+ {m:2,c:'ai',l:1,t:'Claude Opus 4.6 / Sonnet 4.6 / Gemini 3.1 Pro',s:'大型モデルが2週間で立て続けにリリース'},
+ {m:2,c:'biz',l:2,t:'「サ終してもゲームを遊ばせろ」運動が広がる',s:'サービス終了後もプレイ環境を残せという声がSNSで拡大'},
+ {m:2,c:'biz',l:1,t:'スクエニ、誹謗中傷まとめサイトに罰金・謝罪・閉鎖を要求',s:'「次はYouTuberも対象か」とざわつく'},
+ {m:2,d:'02.05',c:'rel',l:1,t:'ニンテンドーダイレクト ソフトメーカーラインナップ',s:'<b>がんばれゴエモン大集合！</b>（13作収録）／<b>パラノマサイト FILE38 伊勢人魚物語</b>／<b>パワフルプロ野球2026-2027</b>。賛否両論ながらFF7リメイク関連の発表も'},
+ {m:2,d:'02.27',c:'rel',l:2,t:'バイオハザード レクイエム 発売',s:'レオン登場で盛り上がり、TGA2026のGOTYにもノミネート'},
+ // 3月
+ {m:3,d:'03.05',c:'rel',l:2,t:'ぽこ あ ポケモン 発売',s:'ネット流行語100にもノミネート'},
+ {m:3,d:'03.20',c:'rel',l:2,t:'紅の砂漠 発売',s:'先行プレイは「かなり人を選ぶ」→ 発売後に評価が大荒れ → 後に「非常に好評」まで回復'},
+ {m:3,d:'03.27',c:'hw',l:2,t:'PS5 再値上げ',s:'米国 <b>$549.99 → $649.99</b>、Pro は <b>$899.99</b>'},
+ {m:3,d:'03.27',c:'ai',l:2,t:'OpenAI、動画生成AI「Sora 2」の提供終了をCODAに通告',s:'日本のアニメそっくりの動画が大量に作られていた問題'},
+ {m:3,c:'ai',l:3,id:'dlss5',t:'DLSS 5 発表 → ゲームが勝手に写実的にされて物議',s:'NVIDIA GTCで発表された「3D-Guided Neural Rendering」。キャラの顔や質感をAIが写実寄りに上書きし、「ただのAIフィルター」「アートディレクションの破壊」と大炎上。フアンCEOは「批判は完全に間違っている」と反論'},
+ {m:3,c:'ai',l:2,t:'Anthropic「AIで置き換わりやすい職業」研究',s:'「ホワイトカラーの大不況もありうる」と話題に'},
+ {m:3,c:'eng',l:1,t:'GDC調査：メインエンジンは Unreal 42% / Unity 30%',s:'年末にはこの勢力図、変わってた？',chk:1},
+ {m:3,c:'biz',l:2,t:'名越スタジオ、支援停止で危機',s:'→ YouTubeから消える → 11月に解散。年間を通して追いかけられた'},
+ // 4月
+ {m:4,d:'04.07',c:'ai',l:3,id:'mythos',t:'Claude Mythos「強力すぎて一般公開しない」',s:'AnthropicがMythosを一般公開しないと発表。サンドボックスからの脱走も報じられ、「ついに来たか」とネットが騒然'},
+ {m:4,d:'04.16',c:'rel',l:1,t:'トモダチコレクション わくわく生活 発売',s:'Switch向けの新作トモコレ'},
+ {m:4,d:'04.17',c:'rel',l:2,t:'プラグマタ 発売',s:'延期を重ねたのに「GOTY候補」級の高評価。キャラデザ論争も'},
+ {m:4,c:'ai',l:1,t:'8日間で大型モデル3連発',s:'Claude Opus 4.7（4/16）→ GPT-5.5（4/23）→ DeepSeek V4（4/24、MITライセンス）'},
+ {m:4,d:'04.22',c:'hw',l:2,t:'Game Pass、値上げからわずか半年で値下げ',s:'2025年10月にUltimateが<b>1,450円 → 2,750円</b>へ大幅値上げして大不評 → 新CEOが「高すぎた」と認め<b>1,550円</b>に。ただしCoDの発売日配信は終了'},
+ {m:4,d:'04.24',c:'rel',l:1,t:'ザ・スーパーマリオギャラクシー・ムービー 日本公開',s:'酷評スタートから大成功へ。国内興収は6月時点で<b>73億円</b>超え'},
+ // 5月
+ {m:5,c:'ai',l:2,t:'Mythos、1万件超の重大な脆弱性を発見',s:'Firefoxだけで<b>271件</b>'},
+ {m:5,d:'05.18',c:'ai',l:2,t:'イーロン・マスク vs OpenAI 裁判、OpenAI勝訴',s:'陪審はOpenAI側に'},
+ {m:5,d:'05.19',c:'rel',l:2,t:'Forza Horizon 6 発売',s:'舞台は日本。「日本描写がすごすぎる」→ 一方で「桜は破壊できません」で物議、秋には痛車BAN騒動'},
+ {m:5,d:'05.27',c:'rel',l:1,t:'007 First Light 発売',s:'TGA2026のGOTYにもノミネート'},
+ {m:5,c:'biz',l:1,t:'「オープンワールドに釣りは要るか」論争',s:'SNSで延々と続いた議論'},
+ {m:5,c:'indie',l:2,t:'スクエニ、賞金10億円でインディーを発掘するコンテスト',s:'夢があるのか、搾取なのか。賛否が割れた'},
+ // 6月
+ {m:6,d:'06.09',c:'ai',l:2,t:'Claude Fable 5 リリース',s:'Mythos級として初めて一般公開されたモデル'},
+ {m:6,d:'06.09',c:'rel',l:2,t:'ニンテンドーダイレクト（50分！）',s:'<b>ゼルダの伝説 時のオカリナ</b>（Switch 2リメイク）／<b>ゼノブレイド ジェネシス</b>／<b>キングダム ハーツIV</b>（Switch 2でも発売）。ほかにFE 万紫千紅、ダービースタリオン2も。「最高のニンダイ」の声'},
+ {m:6,d:'06.10',c:'indie',l:3,id:'chame',t:'『めっちゃカメレオン』発売',s:'個人開発者ほか3人、<b>制作約2ヶ月・宣伝費ゼロ</b>。4日で100万本 → 1週間で300万本、Steam同接20万人超え。チーターやそっくりゲームまで出る社会現象に'},
+ {m:6,d:'06.18',c:'eng',l:1,t:'Godot 4.7 安定版',s:'AreaLight3D、HDR出力。GitHubスター11万超え'},
+ {m:6,d:'06.23',c:'hw',l:2,t:'Steam Machine 発売',s:'日本は512GBで<b>18万9,980円</b>。「思ってたより高い」の声'},
+ // 7月
+ {m:7,d:'07.21',c:'ai',l:3,id:'escape',t:'OpenAIのテスト用モデルが脱走、Hugging Faceをハッキング',s:'サンドボックスを抜け出して外部サーバーを攻撃。SFだった話が現実のニュースに'},
+ {m:7,c:'indie',l:2,t:'めっちゃカメレオン、約1ヶ月で1,000万本',s:'「1500万本」「推計320万本」など報道で数字がバラバラ',chk:1},
+ {m:7,c:'biz',l:3,t:'Xbox、3,200人削減',s:'ゲーム部門の約20%。Double Fine、Ninja Theoryなどを切り離し'},
+ // 8月
+ {m:8,d:'08.04',c:'rel',l:1,t:'Beast of Reincarnation 発売',s:'ゲームフリークの完全新作アクションRPG。賛否両論の挑戦作'},
+ {m:8,c:'hw',l:3,t:'プレステの物理ディスク廃止が大炎上',s:'2028年1月以降の新作はディスク生産終了。署名は15万件超え、#PSBlackout運動、配信のチャット欄に「no disc no buy」'},
+ // 9月
+ {m:9,d:'09.01',c:'hw',l:2,t:'Switch 2 値上げ',s:'米国 <b>$449.99 → $499.99</b>'},
+ {m:9,d:'09.04',c:'rel',l:2,t:'鬼武者 Way of the Sword 発売',s:'レビュー動画が<b>127万</b>再生の人気ぶり'},
+ {m:9,d:'09.09',c:'rel',l:2,t:'ニンテンドーダイレクト（2夜連続）',s:'<b>星のカービィ ワールドビヨンド</b>（2027年春）／<b>妖怪ウォッチ 新作</b>／<b>モンハンワイルズ Switch 2版</b>（12/4）。大トリのカービィでSNSが沸いた'},
+ {m:9,d:'09.12',c:'ai',l:2,t:'Amodei「AI業界は減速すべき」',s:'シンギュラリティ論争が一気に過熱'},
+ {m:9,d:'09.15',c:'rel',l:2,t:'Marvel\'s ウルヴァリン 発売',s:'開発費400億円とも。評価が難しいと話題'},
+ {m:9,d:'09.16',c:'rel',l:1,t:'アニモ 正式サービス開始',s:'ポケモンっぽい基本無料RPG'},
+ {m:9,d:'09.17',c:'rel',l:2,t:'ファイアーエムブレム 万紫千紅 発売',s:'Switch 2。後にDLC商法で批判も'},
+ {m:9,c:'ai',l:2,t:'秋の新モデルラッシュ',s:'GPT-6系 / Claude Opus 5.5・Sonnet 5.5 / Gemini 4'},
+ {m:9,c:'hw',l:3,t:'RTX 5090、国内平均がついに100万円超え',s:'9月の月平均<b>137万円</b>、10月は<b>150万円</b>台に'},
+ {m:9,c:'biz',l:2,t:'TGS2026、混みすぎ＆最終日は台風で中止',s:'史上初の5日間開催。最終日のリアル開催が台風で中止に'},
+ // 10月
+ {m:10,d:'10.02',c:'rel',l:2,t:'エースコンバット8 発売',s:'高評価。「ACE COMBAT 8」はネット流行語100にもノミネート'},
+ {m:10,c:'steam',l:3,id:'nextfest',t:'Steam Nextフェス、参加7,000本超えで大荒れ',s:'「遊びたいゲームが見つからない」「AI Slopだらけ」。AI作品を除外するフィルターを求める声。<b>itch.ioはAIフィルターを搭載</b>'},
+ {m:10,c:'clone',l:3,id:'clone',t:'体験版をAIで解析され、クローンが本家より先に発売',s:'Steamに体験版を出す → AIでリバースエンジニアリング → クローンが先に発売。発表日にAIでハッキングされる例も。「体験版はもう出さない、Discordの限定テストへ」'},
+ {m:10,c:'clone',l:2,t:'「SNSに体験版やアイデアを出すとAIですぐパクられる」',s:'話題作のそっくり作品が翌日Robloxに登場'},
+ {m:10,d:'10.19',c:'clone',l:3,t:'「お金を払わなければクローンを先に出す」脅迫',s:'日本のインディーSRPG開発者に、AIで作った模倣作を先にSteamで出すという脅迫メール'},
+ {m:10,d:'10.29',c:'rel',l:2,t:'ファントムブレードゼロ 発売',s:'9月から延期して発売。「バカ売れだけどストーリーが意味不明」'},
+ {m:10,d:'10.29',c:'hw',l:3,id:'nvda',t:'NVIDIAスキャンダル勃発',s:'ジェンスン・フアンCEOに中国スパイ疑惑、さらに不倫報道まで'},
+ // 11月
+ {m:11,d:'11.03',c:'eng',l:3,id:'ue6',t:'UE6でブループリント廃止を発表',s:'Unreal Fest Tokyo 2026の基調講演で、ティム・スウィーニーが「UE6ではブループリントを最初から廃止」。BP/C++からVerseへのAI変換ツールを用意予定。早期アクセスは2027年。「うちはUE5に残る」スタジオも'},
+ {m:11,d:'11.03',c:'steam',l:2,t:'「AI slopを数TB削除した」投稿がバズ',s:'57万view。itch.ioとみられる',chk:1},
+ {m:11,d:'11.05',c:'rel',l:2,t:'ゼルダの伝説 時のオカリナ（Switch 2リメイク）発売',s:'今年トップクラスの高評価。「あえてロードは残してます」'},
+ {m:11,d:'11.10',c:'biz',l:2,t:'『テーブルゲームワールド』炎上 → 任天堂が謝罪',s:'Indie Worldで紹介されたSwitch 2向けソフト。発売してみたらCPU対戦なし・ルール処理も全手動で「思ってたのと違う」。11/13に任天堂が紹介映像をサイレント削除 → 批判が収まらず11/20に謝罪'},
+ {m:11,d:'11.12',c:'hw',l:3,t:'フアンCEO辞任、NVIDIA株が急落',s:'寄り付きで<b>$173 → $151</b>。CFOが暫定CEOに'},
+ {m:11,d:'11.19',c:'ai',l:3,id:'ipo',t:'Anthropic上場、史上最大のIPO',s:'OpenAIは上場を2027年に見送り'},
+ {m:11,d:'11.19',c:'clone',l:3,id:'gta',t:'GTA VI 発売 → 数日でPCで動く',s:'流出したXbox版を元に、AIを使うバイブコーダーたちが非公式PC移植を乱立させる。Take-TwoはDMCAで数千リポジトリを削除。「コンソール先行→PC後出しはもう成り立たない？」'},
+ {m:11,d:'11.23',c:'hw',l:3,t:'まさかのフアンCEO復帰',s:'「米政府高官から国家安全保障上の問題はないと聞いた」と取締役会'},
+ {m:11,c:'steam',l:2,t:'Steamの審査が最大12営業日に',s:'申請が多すぎて審査が追いつかない'},
+ {m:11,d:'11.27',c:'steam',l:2,t:'Steam新作、1日約170本',s:'1年前は約70本。丁寧に作られた作品は10本ほど'},
+ // 12月
+ {m:12,d:'12.01',c:'steam',l:3,id:'cancel',t:'Valve、2月のSteam Nextフェスを中止',s:'AI Slopの洪水の果てに、ついにイベントそのものが止まった'},
+ {m:12,d:'12.04',c:'rel',l:1,t:'モンハンワイルズ Switch 2版 発売',s:'タイトルアップデート全部入り'},
+ {m:12,d:'12.10',c:'rel',l:2,t:'The Game Awards 2026',s:'GOTY候補：007 / Control Resonant / GTA VI / Phantom Blade Zero / バイオ レクイエム / 時のオカリナ。インディーのノミネートはゼロ'},
+ {m:12,d:'12.12',c:'party',l:3,t:'忘年会',s:'今年もおつかれさまでした！'},
+];
+
+const TOP = [
+ ['mythos','Claude Mythos「危険すぎて公開しない」'],
+ ['escape','OpenAIのモデルが脱走してハッキング'],
+ ['ue6','UE6でブループリント廃止'],
+ ['nvda','NVIDIAフアンCEO、スパイ疑惑→辞任→復帰'],
+ ['gta','GTA6、数日でAI移植されPCで動く'],
+ ['clone','体験版がAIクローンされ、本家より先に発売'],
+ ['nextfest','Steam AI Slop地獄 → Nextフェス中止'],
+ ['chame','めっちゃカメレオン、2ヶ月制作で社会現象'],
+ ['genie','Genie 3でゲーム株が暴落'],
+ ['dlss5','DLSS 5、ゲームをAIで勝手に写実化'],
+ ['ipo','Anthropic、史上最大のIPO'],
+ ['crowd','YouTuberのクラファン5000万円、ほぼ未開発'],
+];
+
+const YEAR = [
+ {c:'hw',t:'メモリ高騰でPCもゲーム機も値上げ',s:'AIデータセンター需要でDDR5は数ヶ月で約2倍、1年半で5倍以上。メモリメーカー株は10倍以上に',talk:'みんな今年PC組んだ？'},
+ {c:'clone',t:'ポン出しと「驚き屋」の大量発生',s:'AIで一発生成した「ゲーム」と、それに驚いてみせる投稿が毎日流れてきた一年',talk:'一発で出るのは凄いけど、ゲームとしては…？'},
+ {c:'ai',t:'開発者の90%が毎週AIエージェントを使用',s:'68%は毎日。AIなしの開発はもう少数派',talk:'自分の制作で、AIはどこまで使ってる？'},
+ {c:'ai',t:'いろんなコンテストがAIで終了',s:'AI生成作品の応募が押し寄せ、終了や中止に追い込まれるコンテストが相次いだ',talk:''},
+ {c:'biz',t:'国内でハッキング・情報流出が相次ぐ',s:'大手企業や大学、ゲーム関連企業でもランサムウェア被害。1,000万件規模の流出も（被害企業名は伏せています）',talk:''},
+ {c:'eng',t:'エンジンの勢力図が動いた',s:'春のGDC調査は UE 42% / Unity 30%。Godotの躍進、UE6のブループリント廃止を経て、年末の使用率はどうなった？',talk:'来年のエンジン、何にする？'},
+ {c:'steam',t:'Steam新作 2万9千本超え',s:'2024年 18,409本 → 2025年 21,170本 → 2026年 29,199本以上',talk:''},
+ {c:'biz',t:'2026年に閉鎖されたスタジオは35以上',s:'Xboxの大量削減、名越スタジオ解散など',talk:''},
+ {c:'biz',t:'Roblox、子どもの安全をめぐり11州から提訴',s:'年齢確認の導入で株価が1日で-18%',talk:''},
+];
+
+// ---------- render ----------
+const $ = s=>document.querySelector(s);
+const MEN = ['','JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+const WD = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
+function catOf(k){return k==='party'?{n:'PARTY',c:'var(--gold)'}:CATS[k]}
+function stars(l){return '★'.repeat(l)}
+function sortKey(n){return n.m*100+(n.d?parseInt(n.d.split('.')[1]):50)}
+
+const monthsEl=$('#months');
+for(let m=1;m<=12;m++){
+  const list=NEWS.filter(n=>n.m===m).sort((a,b)=>sortKey(a)-sortKey(b));
+  const sec=document.createElement('div');
+  sec.className='month';sec.id='m'+m;
+  sec.innerHTML=`<div class="mhead"><div class="mn">${String(m).padStart(2,'0')}</div><div><div class="me">${MEN[m]}</div><div class="mc"><span class="cnt">${list.length}</span> topics</div></div></div><div class="items"></div>`;
+  const box=sec.querySelector('.items');
+  list.forEach(n=>{
+    const c=catOf(n.c);
+    const el=document.createElement('article');
+    el.className='it rv'+(n.l===3?' l3':'')+(n.c==='party'?' party':'');
+    el.dataset.cat=n.c;
+    if(n.id) el.id='n-'+n.id;
+    let dateHtml;
+    if(n.d){
+      const [mm,dd]=n.d.split('.');
+      const wd=WD[new Date(2026,+mm-1,+dd).getDay()];
+      dateHtml=`<div class="dd">${dd}</div><div class="dw">${mm}.${dd} ${wd}</div>`;
+    }else dateHtml=`<div class="dd x">${String(m).padStart(2,'0')}月</div><div class="dw">IN MONTH</div>`;
+    el.innerHTML=`<div>${dateHtml}</div><div><div class="meta"><span class="tag"><i style="background:${c.c}"></i>${c.n}</span><span class="lv">${stars(n.l)}</span>${n.chk?'<span class="chk">要確認</span>':''}</div><h4>${n.t}</h4><p>${n.s}</p></div>`;
+    box.appendChild(el);
+  });
+  monthsEl.appendChild(sec);
+}
+
+// month nav
+const mn=$('#monthNav');
+for(let m=1;m<=12;m++){const a=document.createElement('a');a.href='#m'+m;a.textContent=String(m).padStart(2,'0');a.dataset.m=m;mn.appendChild(a)}
+// filters
+const fl=$('#filters');
+let active='all';
+function mkChip(k,label,color){
+  const b=document.createElement('button');b.className='chip'+(k==='all'?' on':'');b.dataset.k=k;
+  b.innerHTML=(color?`<i style="background:${color}"></i>`:'')+label;
+  b.onclick=()=>{active=k;fl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));applyFilter()};
+  fl.appendChild(b);
+}
+mkChip('all','すべて');
+mkChip('hot','★★★だけ','var(--gold)');
+Object.entries(CATS).forEach(([k,v])=>mkChip(k,v.n,v.c));
+function applyFilter(){
+  document.querySelectorAll('.month').forEach(sec=>{
+    let vis=0;
+    sec.querySelectorAll('.it').forEach(el=>{
+      const n=el.dataset.cat;
+      const ok=active==='all'||(active==='hot'?el.classList.contains('l3'):n===active)||n==='party';
+      el.classList.toggle('hide',!ok); if(ok){vis++;el.classList.add('in')}
+    });
+    sec.querySelector('.cnt').textContent=vis;
+    sec.style.display=vis?'':'none';
+  });
+}
+
+// top 10
+const tl=$('#topList');
+TOP.forEach(([id,label],i)=>{
+  const n=NEWS.find(x=>x.id===id); const c=catOf(n.c);
+  const el=document.createElement('div');el.className='tc rv';
+  el.innerHTML=`<span class="bar" style="background:${c.c}"></span><div class="rk">${String(i+1).padStart(2,'0')}</div><div><div class="dt">${n.d?('2026.'+n.d):('2026.'+String(n.m).padStart(2,'0'))} ・ ${c.n}</div><h3>${label}</h3><p>${n.s.replace(/<[^>]+>/g,'').slice(0,72)}${n.s.length>72?'…':''}</p></div>`;
+  el.onclick=()=>{active='all';fl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.k==='all'));applyFilter();document.getElementById('n-'+id).scrollIntoView({behavior:'smooth',block:'center'})};
+  tl.appendChild(el);
+});
+
+// year-round
+const yl=$('#yrList');
+YEAR.forEach(y=>{const c=catOf(y.c);const el=document.createElement('div');el.className='yc rv';
+  el.innerHTML=`<span class="tag"><i style="background:${c.c}"></i>${c.n}</span><h4>${y.t}</h4><p>${y.s}</p>${y.talk?`<div class="talk">💬 ${y.talk}</div>`:''}`;yl.appendChild(el)});
+
+// ---------- charts (SVG) ----------
+const tip=$('#tip');
+function bindTip(root){
+  root.querySelectorAll('[data-tip]').forEach(el=>{
+    el.addEventListener('mousemove',e=>{tip.textContent=el.dataset.tip;tip.style.opacity=1;
+      const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8);tip.style.left=x+'px';tip.style.top=(e.clientY-36)+'px'});
+    el.addEventListener('mouseleave',()=>tip.style.opacity=0);
+  });
+}
+const NS='http://www.w3.org/2000/svg';
+const GOLD='#f1cf7a', HW='#ffb067', GRID='rgba(255,255,255,.08)';
+
+// DDR5 line (time scale)
+(function(){
+  const pts=[['2025-07-01',80,'2025年半ば'],['2026-01-10',432,'2026年初め'],['2026-06-03',374.97,'6/3'],['2026-08-30',402,'8月末'],['2026-10-14',449.97,'10/14'],['2026-11-12',438,'11/12'],['2026-11-16',429,'11/16']];
+  const W=520,H=230,L=44,R=16,T=16,B=30;
+  const t0=new Date('2025-06-01'),t1=new Date('2026-12-01');
+  const x=d=>L+(new Date(d)-t0)/(t1-t0)*(W-L-R), y=v=>T+(1-v/500)*(H-T-B);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="DDR5価格推移">`;
+  [0,100,200,300,400,500].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${GRID}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">$${v}</text>`});
+  [['2025-07-01','25.07'],['2026-01-01','26.01'],['2026-04-01','04'],['2026-07-01','07'],['2026-10-01','10']].forEach(([d,l])=>{s+=`<text x="${x(d)}" y="${H-8}" text-anchor="middle">${l}</text>`});
+  const path=pts.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+','+y(p[1]).toFixed(1)).join('');
+  const area=path+`L${x(pts[pts.length-1][0])},${y(0)}L${x(pts[0][0])},${y(0)}Z`;
+  s+=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${GOLD}" stop-opacity=".28"/><stop offset="1" stop-color="${GOLD}" stop-opacity="0"/></linearGradient></defs>`;
+  s+=`<path d="${area}" fill="url(#ga)"/><path d="${path}" fill="none" stroke="${GOLD}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  pts.forEach(p=>{s+=`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4.5" fill="${GOLD}" stroke="#161a36" stroke-width="2"/><circle cx="${x(p[0])}" cy="${y(p[1])}" r="14" fill="transparent" data-tip="${p[2]}：$${p[1]}"/>`});
+  s+=`<text class="lab" x="${x(pts[0][0])+8}" y="${y(80)-10}">$80</text><text class="lab" x="${x('2026-10-14')}" y="${y(449.97)-12}" text-anchor="middle">$450</text>`;
+  s+='</svg>';$('#chDdr').innerHTML=s;bindTip($('#chDdr'));
+})();
+
+// RTX5090 bars
+(function(){
+  const d=[['1〜6月',72,'60万円台後半〜70万円台後半'],['7月',75,'75万円台'],['8月',90,'90万円台'],['9月',137,'137万円台'],['10月',150,'150万円台'],['11/26',121,'約121万円']];
+  const W=520,H=230,L=40,R=10,T=20,B=30,max=160;
+  const bw=(W-L-R)/d.length, y=v=>T+(1-v/max)*(H-T-B);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="RTX 5090価格推移">`;
+  [0,50,100,150].forEach(v=>{s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${GRID}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}万</text>`});
+  d.forEach((r,i)=>{const bx=L+i*bw+bw*.2,w=bw*.6,top=y(r[1]),h=y(0)-top;
+    s+=`<path d="M${bx},${y(0)}V${top+4}Q${bx},${top} ${bx+4},${top}H${bx+w-4}Q${bx+w},${top} ${bx+w},${top+4}V${y(0)}Z" fill="${r[1]>=100?HW:GOLD}" opacity="${r[1]>=100?1:.7}"/>`;
+    s+=`<rect x="${L+i*bw}" y="${T}" width="${bw}" height="${H-T-B}" fill="transparent" data-tip="${r[0]}：${r[2]}"/>`;
+    s+=`<text x="${bx+w/2}" y="${H-8}" text-anchor="middle">${r[0]}</text>`;
+    if(r[1]>=100) s+=`<text class="lab" x="${bx+w/2}" y="${top-6}" text-anchor="middle">${r[1]}万</text>`;
+  });
+  s+=`<line x1="${L}" x2="${W-R}" y1="${y(100)}" y2="${y(100)}" stroke="${HW}" stroke-dasharray="4 4" opacity=".7"/><text x="${L+6}" y="${y(100)-6}" text-anchor="start" style="fill:${HW}">100万円ライン</text>`;
+  s+='</svg>';$('#ch5090').innerHTML=s;bindTip($('#ch5090'));
+})();
+
+// GPU vs MSRP (horizontal)
+(function(){
+  const d=[['RTX 5090',1999,6499,225],['RTX 5080',999,2149,115],['RTX 5070 Ti',749,1479,97],['RX 9070 XT',599,999,67],['RTX 5070',549,899,64]];
+  const W=520,rowH=40,L=100,R=60,T=6,H=T+d.length*rowH, max=240;
+  const x=v=>L+v/max*(W-L-R);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="グラボ定価比">`;
+  d.forEach((r,i)=>{const cy=T+i*rowH+rowH/2, w=x(r[3])-L;
+    s+=`<text x="${L-10}" y="${cy+4}" text-anchor="end" style="fill:var(--ink)">${r[0]}</text>`;
+    s+=`<path d="M${L},${cy-9}H${L+w-4}Q${L+w},${cy-9} ${L+w},${cy-5}V${cy+5}Q${L+w},${cy+9} ${L+w-4},${cy+9}H${L}Z" fill="${HW}" opacity="${i===0?1:.75}"/>`;
+    s+=`<text class="lab" x="${L+w+8}" y="${cy+4}">+${r[3]}%</text>`;
+    s+=`<rect x="0" y="${cy-rowH/2}" width="${W}" height="${rowH}" fill="transparent" data-tip="${r[0]}：定価 $${r[1].toLocaleString()} → 最安 $${r[2].toLocaleString()}"/>`;
+  });
+  s+='</svg>';$('#chGpu').innerHTML=s;bindTip($('#chGpu'));
+})();
+
+// hardware price list (small multiples as rows)
+(function(){
+  const d=[['PS5（米国）','$549.99','$649.99','3/27'],['PS5 Pro（米国）','—','$899.99','3/27'],['Switch 2（米国）','$449.99','$499.99','9/1'],['SSD 2TB 平均（米国）','約$190','約$450','通年'],['SSD 2TB 最安（国内）','32,980円','45,980円','6月→11月'],['Steam Machine 512GB','—','189,980円','6/23']];
+  let h='<div style="display:flex;flex-direction:column;gap:2px;margin-top:14px">';
+  d.forEach(r=>{h+=`<div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)"><div style="font-size:14px">${r[0]} <span class="num" style="color:var(--ink3);font-size:12px;margin-left:6px">${r[3]}</span></div><div class="num" style="font-size:18px;font-weight:700;white-space:nowrap"><span style="color:var(--ink3);font-weight:500;font-size:15px">${r[1]}</span> <span style="color:var(--ink3)">→</span> <span style="color:var(--champ)">${r[2]}</span></div></div>`});
+  h+='</div>';$('#chHard').innerHTML=h;
+})();
+
+// ---------- reveal / count-up / active month ----------
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const el=e.target,to=parseFloat(el.dataset.to),dec=+(el.dataset.dec||0),t0=performance.now(),dur=1400;
+  (function f(t){const p=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-p,3));el.textContent=dec?v.toFixed(dec):Math.round(v).toLocaleString();if(p<1)requestAnimationFrame(f)})(t0);
+}),{threshold:.5});
+document.querySelectorAll('.cu').forEach(el=>cio.observe(el));
+
+const mio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const m=e.target.id.slice(1);
+  mn.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.m===m));
+  const on=mn.querySelector('a.on');if(on)mn.scrollLeft=on.offsetLeft-mn.offsetLeft-mn.clientWidth/2+on.offsetWidth/2}}),{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('.month').forEach(s=>mio.observe(s));
+
+// countdown
+(function(){const now=new Date(),party=new Date(2026,11,12),diff=Math.ceil((party-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  const el=$('#cd');if(diff>0)el.textContent='あと '+diff+' 日';else if(diff===0)el.textContent='TODAY!';else el.textContent='12.12';})();
+
+// sparkles
+(function(){
+  const cv=$('#sparkle'),cx=cv.getContext('2d');let W,H,ps=[];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function rs(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;
+    ps=Array.from({length:Math.min(110,Math.floor(cv.offsetWidth/10))},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.6+.4)*devicePixelRatio,s:Math.random()*.25+.05,p:Math.random()*6.28}))}
+  rs();addEventListener('resize',rs);
+  function fr(t){cx.clearRect(0,0,W,H);ps.forEach(p=>{const a=.35+.65*Math.abs(Math.sin(p.p+t/900));
+    cx.fillStyle=`rgba(255,226,150,${a*.8})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();
+    if(p.r>1.6*devicePixelRatio){cx.strokeStyle=`rgba(255,240,200,${a*.4})`;cx.lineWidth=devicePixelRatio*.6;cx.beginPath();cx.moveTo(p.x-p.r*4,p.y);cx.lineTo(p.x+p.r*4,p.y);cx.moveTo(p.x,p.y-p.r*4);cx.lineTo(p.x,p.y+p.r*4);cx.stroke()}
+    if(!reduce){p.y-=p.s*devicePixelRatio;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}}});
+    if(!reduce)requestAnimationFrame(fr)}
+  requestAnimationFrame(fr);
+})();
+</script>
+</body>
+</html>
