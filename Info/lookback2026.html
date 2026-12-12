@@ -184,7 +184,7 @@ footer .note{color:var(--ink3);font-size:12px;margin-top:40px;line-height:1.9}
 
 <section id="top" style="padding-top:0">
   <div class="wrap">
-    <div class="sh rv"><span class="no">02</span><h2>ネットが騒いだ TOP 12</h2><p>カードを押すと、その日の位置へ移動します</p></div>
+    <div class="sh rv"><span class="no">02</span><h2>ネットが騒いだ TOP 10</h2><p>カードを押すと、その日の位置へ移動します</p></div>
     <div class="top" id="topList"></div>
   </div>
 </section>
@@ -326,7 +326,7 @@ const NEWS = [
  {m:5,d:'05.19',c:'rel',l:2,t:'Forza Horizon 6 発売',s:'舞台は日本。「日本描写がすごすぎる」→ 一方で「桜は破壊できません」で物議、秋には痛車BAN騒動'},
  {m:5,d:'05.27',c:'rel',l:1,t:'007 First Light 発売',s:'TGA2026のGOTYにもノミネート'},
  {m:5,c:'biz',l:1,t:'「オープンワールドに釣りは要るか」論争',s:'SNSで延々と続いた議論'},
- {m:5,c:'indie',l:2,t:'スクエニ、賞金10億円でインディーを発掘するコンテスト',s:'夢があるのか、搾取なのか。賛否が割れた'},
+ {m:5,c:'indie',l:2,id:'sqex',t:'スクエニ、賞金10億円でインディーを発掘するコンテスト',s:'夢があるのか、搾取なのか。賛否が割れた'},
  // 6月
  {m:6,d:'06.11',c:'lang',l:1,t:'WASI 0.3 リリース',s:'WebAssemblyがブラウザの外でも非同期処理をネイティブに扱えるように'},
  {m:6,d:'06.09',c:'ai',l:2,t:'Claude Fable 5 リリース',s:'Mythos級として初めて一般公開されたモデル'},
@@ -349,7 +349,7 @@ const NEWS = [
  {m:7,c:'biz',l:3,t:'Xbox、3,200人削減',s:'ゲーム部門の約20%。Double Fine、Ninja Theoryなどを切り離し'},
  // 8月
  {m:8,d:'08.04',c:'rel',l:1,t:'Beast of Reincarnation 発売',s:'ゲームフリークの完全新作アクションRPG。賛否両論の挑戦作'},
- {m:8,c:'hw',l:3,t:'プレステの物理ディスク廃止に大きな反発',s:'2028年1月以降の新作はディスク生産終了。署名は15万件超え、#PSBlackout運動、配信のチャット欄に「no disc no buy」'},
+ {m:8,c:'hw',l:3,id:'disc',t:'プレステの物理ディスク廃止に大きな反発',s:'2028年1月以降の新作はディスク生産終了。署名は15万件超え、#PSBlackout運動、配信のチャット欄に「no disc no buy」'},
  // 9月
  {m:9,d:'09.01',c:'hw',l:2,t:'Switch 2 値上げ',s:'米国 <b>$449.99 → $499.99</b>'},
  {m:9,d:'09.04',c:'rel',l:2,t:'鬼武者 Way of the Sword 発売',s:'レビュー動画が<b>127万</b>再生の人気ぶり'},
@@ -359,7 +359,7 @@ const NEWS = [
  {m:9,d:'09.16',c:'rel',l:1,t:'アニモ 正式サービス開始',s:'ポケモンっぽい基本無料RPG'},
  {m:9,d:'09.17',c:'rel',l:2,t:'ファイアーエムブレム 万紫千紅 発売',s:'Switch 2。後にDLCの売り方に賛否も'},
  {m:9,c:'ai',l:2,t:'秋の新モデルラッシュ',s:'GPT-6系 / Claude Opus 5.5・Sonnet 5.5 / Gemini 4'},
- {m:9,c:'hw',l:3,t:'RTX 5090、国内平均がついに100万円超え',s:'9月の月平均<b>137万円</b>、10月は<b>150万円</b>台に'},
+ {m:9,c:'hw',l:3,id:'rtx',t:'RTX 5090、国内平均がついに100万円超え',s:'9月の月平均<b>137万円</b>、10月は<b>150万円</b>台に'},
  {m:9,c:'event',l:2,t:'TGS2026、混みすぎ＆最終日は台風で中止',s:'史上初の5日間開催。最終日のリアル開催が台風で中止に'},
  // 10月
  {m:9,d:'09.02',c:'eng',l:1,t:'Unity 6.6 リリース',s:'WebGPU に対応'},
@@ -389,7 +389,7 @@ const NEWS = [
  {m:11,d:'11.19',c:'clone',l:3,id:'gta',t:'GTA VI 発売 → 数日でPCで動く',s:'流出したXbox版を元に、AIを使うバイブコーダーたちが非公式PC移植を乱立させる。Take-TwoはDMCAで数千リポジトリを削除。「コンソール先行→PC後出しはもう成り立たない？」'},
  {m:11,d:'11.23',c:'hw',l:3,t:'まさかのフアンCEO復帰',s:'「米政府高官から国家安全保障上の問題はないと聞いた」と取締役会'},
  {m:11,c:'steam',l:2,t:'Steamの審査が最大12営業日に',s:'申請が多すぎて審査が追いつかない'},
- {m:11,d:'11.27',c:'steam',l:2,t:'Steam新作、1日約170本',s:'1年前は約70本。丁寧に作られた作品は10本ほど'},
+ {m:11,d:'11.27',c:'steam',l:2,id:'steam170',t:'Steam新作、1日約170本',s:'1年前は約70本。丁寧に作られた作品は10本ほど'},
  // 12月
  {m:12,d:'12.01',c:'steam',l:3,id:'cancel',t:'Valve、2月のSteam Nextフェスを中止',s:'AIポン出し作品があふれて、イベントそのものを見直すことに'},
  {m:12,d:'12.04',c:'rel',l:1,t:'モンハンワイルズ Switch 2版 発売',s:'タイトルアップデート全部入り'},
@@ -401,18 +401,16 @@ const NEWS = [
 ];
 
 const TOP = [
- ['mythos','Claude Mythos「強力すぎて公開しない」'],
- ['escape','OpenAIのモデルが脱走してハッキング'],
+ ['steam170','SteamがAI作品で大混雑、新作は1日約170本'],
+ ['disc','プレステの物理ディスク廃止に大きな反発'],
+ ['rtx','RTX 5090、ついに100万円超え'],
+ ['sqex','スクエニ、賞金10億円のインディーコンテスト'],
+ ['escape','OpenAIのAIが脱走してハッキング'],
+ ['chame','個人開発『めっちゃカメレオン』、制作2ヶ月で2,000万本'],
  ['ue6','UE6でブループリント廃止'],
- ['nvda','NVIDIAフアンCEO、辞任→復帰'],
- ['gta','GTA VI、数日でAI移植されPCで動く'],
  ['clone','体験版がAIクローンされ、本家より先に発売'],
- ['nextfest','AIポン出し作品があふれる → Nextフェス中止'],
- ['chame','めっちゃカメレオン、2ヶ月制作で社会現象'],
- ['genie','Genie 3でゲーム株が暴落'],
- ['dlss5','DLSS 5、ゲームをAIで写実化して賛否'],
- ['ipo','Anthropic、史上最大のIPO'],
- ['crowd','YouTuberのクラファン5000万円、ほぼ未開発'],
+ ['crowd','YouTuberのクラファン5,000万円、ほぼ未開発のまま解散'],
+ ['cancel','AIポン出し作品があふれて、Steam Nextフェス中止'],
 ];
 
 const YEAR = [
@@ -495,7 +493,7 @@ function applyFilter(){
   });
 }
 
-// top 12
+// top 10
 const tl=$('#topList');
 TOP.forEach(([id,label],i)=>{
   const n=NEWS.find(x=>x.id===id); const c=catOf(n.c);
