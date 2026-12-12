@@ -15,7 +15,7 @@
   --ink:#f3f1ea; --ink2:#c3c3d3; --ink3:#8b8da6;
   --gold:#f1cf7a; --gold2:#d9a845; --champ:#fff3cf;
   --c-ai:#8fb4ff; --c-hw:#ffb067; --c-eng:#6fe0c0; --c-steam:#c3a2ff;
-  --c-indie:#ff8fb6; --c-clone:#ff6f6f; --c-biz:#b5bfcc; --c-rel:#f1cf7a; --c-buzz:#a7e07f;
+  --c-indie:#ff8fb6; --c-clone:#ff6f6f; --c-biz:#b5bfcc; --c-rel:#f1cf7a; --c-buzz:#a7e07f; --c-lang:#a7e07f; --c-event:#55d6ff;
   --num:'Outfit',system-ui,sans-serif;
   --jp:'Zen Kaku Gothic New',system-ui,sans-serif;
   --min:'Shippori Mincho B1',serif;
@@ -29,9 +29,9 @@ a{color:inherit}
 @media(max-width:600px){.wrap{padding:0 16px}}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;
-  background:radial-gradient(1200px 700px at 70% 20%,#2a2160 0%,transparent 60%),radial-gradient(900px 600px at 10% 90%,#3a1f3f 0%,transparent 60%),var(--bg)}
-#sparkle{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* ページ全体の背景：紫の光＋金の星のタイル画像（HTML内に埋め込み。元データは Work/bg_tile.svg）を縦横リピート。動かさない */
+body{background:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%221200%22%20height%3D%221600%22%20viewBox%3D%220%200%201200%201600%22%3E%3Cdefs%3E%3CradialGradient%20id%3D%22g0%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232a2160%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%232a2160%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22g1%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%233a1f3f%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%233a1f3f%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22g2%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23221a50%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%23221a50%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3CradialGradient%20id%3D%22g3%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%232b1b45%22%2F%3E%3Cstop%20offset%3D%22.6%22%20stop-color%3D%22%232b1b45%22%20stop-opacity%3D%220%22%2F%3E%3C%2FradialGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%221200%22%20height%3D%221600%22%20fill%3D%22%230b0d1a%22%2F%3E%3Cellipse%20cx%3D%22-360%22%20cy%3D%22-1280%22%20rx%3D%22720%22%20ry%3D%22420%22%20fill%3D%22url(%23g0)%22%2F%3E%3Cellipse%20cx%3D%22-360%22%20cy%3D%22320%22%20rx%3D%22720%22%20ry%3D%22420%22%20fill%3D%22url(%23g0)%22%2F%3E%3Cellipse%20cx%3D%22-360%22%20cy%3D%221920%22%20rx%3D%22720%22%20ry%3D%22420%22%20fill%3D%22url(%23g0)%22%2F%3E%3Cellipse%20cx%3D%22840%22%20cy%3D%22-1280%22%20rx%3D%22720%22%20ry%3D%22420%22%20fill%3D%22url(%23g0)%22%2F%3E%3Cellipse%20cx%3D%22840%22%20cy%3D%22320%22%20rx%3D%22720%22%20ry%3D%22420%22%20fill%3D%22url(%23g0)%22%2F%3E%3Cellipse%20cx%3D%22840%22%20cy%3D%221920%22%20rx%3D%22720%22%20ry%3D%22420%22%20fill%3D%22url(%23g0)%22%2F%3E%3Cellipse%20cx%3D%222040%22%20cy%3D%22-1280%22%20rx%3D%22720%22%20ry%3D%22420%22%20fill%3D%22url(%23g0)%22%2F%3E%3Cellipse%20cx%3D%222040%22%20cy%3D%22320%22%20rx%3D%22720%22%20ry%3D%22420%22%20fill%3D%22url(%23g0)%22%2F%3E%3Cellipse%20cx%3D%222040%22%20cy%3D%221920%22%20rx%3D%22720%22%20ry%3D%22420%22%20fill%3D%22url(%23g0)%22%2F%3E%3Cellipse%20cx%3D%22-1080%22%20cy%3D%22-160%22%20rx%3D%22540%22%20ry%3D%22360%22%20fill%3D%22url(%23g1)%22%2F%3E%3Cellipse%20cx%3D%22-1080%22%20cy%3D%221440%22%20rx%3D%22540%22%20ry%3D%22360%22%20fill%3D%22url(%23g1)%22%2F%3E%3Cellipse%20cx%3D%22-1080%22%20cy%3D%223040%22%20rx%3D%22540%22%20ry%3D%22360%22%20fill%3D%22url(%23g1)%22%2F%3E%3Cellipse%20cx%3D%22120%22%20cy%3D%22-160%22%20rx%3D%22540%22%20ry%3D%22360%22%20fill%3D%22url(%23g1)%22%2F%3E%3Cellipse%20cx%3D%22120%22%20cy%3D%221440%22%20rx%3D%22540%22%20ry%3D%22360%22%20fill%3D%22url(%23g1)%22%2F%3E%3Cellipse%20cx%3D%22120%22%20cy%3D%223040%22%20rx%3D%22540%22%20ry%3D%22360%22%20fill%3D%22url(%23g1)%22%2F%3E%3Cellipse%20cx%3D%221320%22%20cy%3D%22-160%22%20rx%3D%22540%22%20ry%3D%22360%22%20fill%3D%22url(%23g1)%22%2F%3E%3Cellipse%20cx%3D%221320%22%20cy%3D%221440%22%20rx%3D%22540%22%20ry%3D%22360%22%20fill%3D%22url(%23g1)%22%2F%3E%3Cellipse%20cx%3D%221320%22%20cy%3D%223040%22%20rx%3D%22540%22%20ry%3D%22360%22%20fill%3D%22url(%23g1)%22%2F%3E%3Cellipse%20cx%3D%22-900%22%20cy%3D%22-900%22%20rx%3D%22500%22%20ry%3D%22380%22%20fill%3D%22url(%23g2)%22%2F%3E%3Cellipse%20cx%3D%22-900%22%20cy%3D%22700%22%20rx%3D%22500%22%20ry%3D%22380%22%20fill%3D%22url(%23g2)%22%2F%3E%3Cellipse%20cx%3D%22-900%22%20cy%3D%222300%22%20rx%3D%22500%22%20ry%3D%22380%22%20fill%3D%22url(%23g2)%22%2F%3E%3Cellipse%20cx%3D%22300%22%20cy%3D%22-900%22%20rx%3D%22500%22%20ry%3D%22380%22%20fill%3D%22url(%23g2)%22%2F%3E%3Cellipse%20cx%3D%22300%22%20cy%3D%22700%22%20rx%3D%22500%22%20ry%3D%22380%22%20fill%3D%22url(%23g2)%22%2F%3E%3Cellipse%20cx%3D%22300%22%20cy%3D%222300%22%20rx%3D%22500%22%20ry%3D%22380%22%20fill%3D%22url(%23g2)%22%2F%3E%3Cellipse%20cx%3D%221500%22%20cy%3D%22-900%22%20rx%3D%22500%22%20ry%3D%22380%22%20fill%3D%22url(%23g2)%22%2F%3E%3Cellipse%20cx%3D%221500%22%20cy%3D%22700%22%20rx%3D%22500%22%20ry%3D%22380%22%20fill%3D%22url(%23g2)%22%2F%3E%3Cellipse%20cx%3D%221500%22%20cy%3D%222300%22%20rx%3D%22500%22%20ry%3D%22380%22%20fill%3D%22url(%23g2)%22%2F%3E%3Cellipse%20cx%3D%22-200%22%20cy%3D%22-450%22%20rx%3D%22520%22%20ry%3D%22360%22%20fill%3D%22url(%23g3)%22%2F%3E%3Cellipse%20cx%3D%22-200%22%20cy%3D%221150%22%20rx%3D%22520%22%20ry%3D%22360%22%20fill%3D%22url(%23g3)%22%2F%3E%3Cellipse%20cx%3D%22-200%22%20cy%3D%222750%22%20rx%3D%22520%22%20ry%3D%22360%22%20fill%3D%22url(%23g3)%22%2F%3E%3Cellipse%20cx%3D%221000%22%20cy%3D%22-450%22%20rx%3D%22520%22%20ry%3D%22360%22%20fill%3D%22url(%23g3)%22%2F%3E%3Cellipse%20cx%3D%221000%22%20cy%3D%221150%22%20rx%3D%22520%22%20ry%3D%22360%22%20fill%3D%22url(%23g3)%22%2F%3E%3Cellipse%20cx%3D%221000%22%20cy%3D%222750%22%20rx%3D%22520%22%20ry%3D%22360%22%20fill%3D%22url(%23g3)%22%2F%3E%3Cellipse%20cx%3D%222200%22%20cy%3D%22-450%22%20rx%3D%22520%22%20ry%3D%22360%22%20fill%3D%22url(%23g3)%22%2F%3E%3Cellipse%20cx%3D%222200%22%20cy%3D%221150%22%20rx%3D%22520%22%20ry%3D%22360%22%20fill%3D%22url(%23g3)%22%2F%3E%3Cellipse%20cx%3D%222200%22%20cy%3D%222750%22%20rx%3D%22520%22%20ry%3D%22360%22%20fill%3D%22url(%23g3)%22%2F%3E%3Ccircle%20cx%3D%22694.1%22%20cy%3D%22107.6%22%20r%3D%220.4%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.58%22%2F%3E%3Ccircle%20cx%3D%22753%22%20cy%3D%22903.3%22%20r%3D%221.03%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.38%22%2F%3E%3Ccircle%20cx%3D%22259.6%22%20cy%3D%22963.2%22%20r%3D%220.64%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.43%22%2F%3E%3Ccircle%20cx%3D%22497.8%22%20cy%3D%221026.5%22%20r%3D%221.95%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.5%22%2F%3E%3Cpath%20d%3D%22M490%201026.5H505.6M497.8%201018.7V1034.3%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.25%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22110.9%22%20cy%3D%22961.6%22%20r%3D%220.49%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.74%22%2F%3E%3Ccircle%20cx%3D%22289.5%22%20cy%3D%22108.4%22%20r%3D%220.42%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.39%22%2F%3E%3Ccircle%20cx%3D%22387.8%22%20cy%3D%22165.7%22%20r%3D%220.65%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.77%22%2F%3E%3Ccircle%20cx%3D%22497.1%22%20cy%3D%221478.2%22%20r%3D%221.99%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.38%22%2F%3E%3Cpath%20d%3D%22M489.14000000000004%201478.2H505.06M497.1%201470.24V1486.16%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.19%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22683.5%22%20cy%3D%221332.8%22%20r%3D%220.64%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.82%22%2F%3E%3Ccircle%20cx%3D%2292.3%22%20cy%3D%221427.9%22%20r%3D%221.35%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.51%22%2F%3E%3Ccircle%20cx%3D%22948.7%22%20cy%3D%221075.1%22%20r%3D%221.94%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.32%22%2F%3E%3Cpath%20d%3D%22M940.94%201075.1H956.46M948.7%201067.34V1082.86%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.16%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%221046.7%22%20cy%3D%22927.4%22%20r%3D%221.71%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.64%22%2F%3E%3Cpath%20d%3D%22M1039.8600000000001%20927.4H1053.54M1046.7%20920.56V934.24%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.32%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22284.3%22%20cy%3D%22316.7%22%20r%3D%220.84%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.7%22%2F%3E%3Ccircle%20cx%3D%22358.7%22%20cy%3D%22497.9%22%20r%3D%221.77%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.85%22%2F%3E%3Cpath%20d%3D%22M351.62%20497.9H365.78M358.7%20490.82V504.97999999999996%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.42%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22926.3%22%20cy%3D%221456.8%22%20r%3D%221.74%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.7%22%2F%3E%3Cpath%20d%3D%22M919.3399999999999%201456.8H933.26M926.3%201449.84V1463.76%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.35%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2265.1%22%20cy%3D%22312.8%22%20r%3D%221.77%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.76%22%2F%3E%3Cpath%20d%3D%22M58.019999999999996%20312.8H72.17999999999999M65.1%20305.72V319.88%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.38%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%221113.3%22%20cy%3D%22310%22%20r%3D%221.74%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.35%22%2F%3E%3Cpath%20d%3D%22M1106.34%20310H1120.26M1113.3%20303.04V316.96%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.17%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%221062%22%20cy%3D%2213.6%22%20r%3D%221%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.64%22%2F%3E%3Ccircle%20cx%3D%221159%22%20cy%3D%22571.1%22%20r%3D%220.92%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.62%22%2F%3E%3Ccircle%20cx%3D%22721.2%22%20cy%3D%22221.1%22%20r%3D%220.87%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.43%22%2F%3E%3Ccircle%20cx%3D%22605.3%22%20cy%3D%22304.7%22%20r%3D%221.89%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.44%22%2F%3E%3Cpath%20d%3D%22M597.74%20304.7H612.8599999999999M605.3%20297.14V312.26%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.22%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22665.4%22%20cy%3D%221335.5%22%20r%3D%221.07%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.69%22%2F%3E%3Ccircle%20cx%3D%22795.4%22%20cy%3D%221277.3%22%20r%3D%221.99%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.67%22%2F%3E%3Cpath%20d%3D%22M787.4399999999999%201277.3H803.36M795.4%201269.34V1285.26%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.34%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22191.1%22%20cy%3D%22149.4%22%20r%3D%220.74%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.38%22%2F%3E%3Ccircle%20cx%3D%22117.8%22%20cy%3D%22370.9%22%20r%3D%221.91%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.84%22%2F%3E%3Cpath%20d%3D%22M110.16%20370.9H125.44M117.8%20363.26V378.53999999999996%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.42%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22738%22%20cy%3D%22714.5%22%20r%3D%221.12%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.38%22%2F%3E%3Ccircle%20cx%3D%221031.8%22%20cy%3D%221006.2%22%20r%3D%221.75%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.52%22%2F%3E%3Cpath%20d%3D%22M1024.8%201006.2H1038.8M1031.8%20999.2V1013.2%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.26%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%221178.1%22%20cy%3D%22742.9%22%20r%3D%221.06%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.84%22%2F%3E%3Ccircle%20cx%3D%22826.6%22%20cy%3D%22797.1%22%20r%3D%221.45%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.36%22%2F%3E%3Ccircle%20cx%3D%22663.6%22%20cy%3D%22922.4%22%20r%3D%221.87%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.61%22%2F%3E%3Cpath%20d%3D%22M656.12%20922.4H671.08M663.6%20914.92V929.88%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.30%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22354.1%22%20cy%3D%2257.6%22%20r%3D%220.55%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.83%22%2F%3E%3Ccircle%20cx%3D%22621.4%22%20cy%3D%22407.6%22%20r%3D%220.92%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22972.6%22%20cy%3D%221030.2%22%20r%3D%220.67%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.75%22%2F%3E%3Ccircle%20cx%3D%22211.4%22%20cy%3D%221007.6%22%20r%3D%221.69%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.66%22%2F%3E%3Cpath%20d%3D%22M204.64000000000001%201007.6H218.16M211.4%201000.84V1014.36%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.33%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22924.5%22%20cy%3D%2274%22%20r%3D%222%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.38%22%2F%3E%3Cpath%20d%3D%22M916.5%2074H932.5M924.5%2066V82%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.19%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22557.9%22%20cy%3D%221078%22%20r%3D%220.53%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.73%22%2F%3E%3Ccircle%20cx%3D%221086.2%22%20cy%3D%221122.9%22%20r%3D%221.68%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.73%22%2F%3E%3Cpath%20d%3D%22M1079.48%201122.9H1092.92M1086.2%201116.18V1129.6200000000001%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.36%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%221034.6%22%20cy%3D%22909.4%22%20r%3D%220.44%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.59%22%2F%3E%3Ccircle%20cx%3D%22476.5%22%20cy%3D%221329.6%22%20r%3D%221.22%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22978.1%22%20cy%3D%22735.4%22%20r%3D%221.23%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22860.6%22%20cy%3D%221074.8%22%20r%3D%221.96%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.54%22%2F%3E%3Cpath%20d%3D%22M852.76%201074.8H868.44M860.6%201066.96V1082.6399999999999%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.27%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22984.1%22%20cy%3D%22188.8%22%20r%3D%220.94%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.69%22%2F%3E%3Ccircle%20cx%3D%221108.5%22%20cy%3D%22918.8%22%20r%3D%220.99%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%221135.7%22%20cy%3D%221364.4%22%20r%3D%220.57%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.51%22%2F%3E%3Ccircle%20cx%3D%22745.6%22%20cy%3D%22636.5%22%20r%3D%220.46%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.56%22%2F%3E%3Ccircle%20cx%3D%22513.1%22%20cy%3D%221131.7%22%20r%3D%220.71%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22699.6%22%20cy%3D%22248.2%22%20r%3D%221.71%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.8%22%2F%3E%3Cpath%20d%3D%22M692.76%20248.2H706.44M699.6%20241.35999999999999V255.04%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.40%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22396.4%22%20cy%3D%221048.2%22%20r%3D%220.4%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.34%22%2F%3E%3Ccircle%20cx%3D%22972.9%22%20cy%3D%22112.2%22%20r%3D%220.73%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%22711.4%22%20cy%3D%22435.1%22%20r%3D%221.07%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.79%22%2F%3E%3Ccircle%20cx%3D%22511.8%22%20cy%3D%221353.2%22%20r%3D%220.83%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22566.2%22%20cy%3D%22718.6%22%20r%3D%220.74%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%221162%22%20cy%3D%221473%22%20r%3D%220.79%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.59%22%2F%3E%3Ccircle%20cx%3D%22908.4%22%20cy%3D%22689.9%22%20r%3D%220.85%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.62%22%2F%3E%3Ccircle%20cx%3D%22574.1%22%20cy%3D%221440.9%22%20r%3D%221.37%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.43%22%2F%3E%3Ccircle%20cx%3D%22359.8%22%20cy%3D%22895.8%22%20r%3D%221.41%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.73%22%2F%3E%3Ccircle%20cx%3D%221040.8%22%20cy%3D%2219.4%22%20r%3D%221.3%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22-0.5%22%20cy%3D%22624.9%22%20r%3D%221.03%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.67%22%2F%3E%3Ccircle%20cx%3D%221199.5%22%20cy%3D%22624.9%22%20r%3D%221.03%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.67%22%2F%3E%3Ccircle%20cx%3D%22804.4%22%20cy%3D%22646.7%22%20r%3D%221.24%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%22422.7%22%20cy%3D%221262.1%22%20r%3D%221.34%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22332%22%20cy%3D%22976.6%22%20r%3D%221.32%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.67%22%2F%3E%3Ccircle%20cx%3D%22645.9%22%20cy%3D%221583%22%20r%3D%221.01%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.76%22%2F%3E%3Ccircle%20cx%3D%22475.4%22%20cy%3D%2211.4%22%20r%3D%221.31%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.31%22%2F%3E%3Ccircle%20cx%3D%22475.4%22%20cy%3D%221611.4%22%20r%3D%221.31%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.31%22%2F%3E%3Ccircle%20cx%3D%22873.6%22%20cy%3D%221328.2%22%20r%3D%220.85%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.31%22%2F%3E%3Ccircle%20cx%3D%22200.1%22%20cy%3D%22741%22%20r%3D%220.7%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.32%22%2F%3E%3Ccircle%20cx%3D%221133.4%22%20cy%3D%22215.3%22%20r%3D%221.21%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.84%22%2F%3E%3Ccircle%20cx%3D%22665.8%22%20cy%3D%22906%22%20r%3D%220.67%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.61%22%2F%3E%3Ccircle%20cx%3D%22799.1%22%20cy%3D%22681.5%22%20r%3D%221.96%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.5%22%2F%3E%3Cpath%20d%3D%22M791.26%20681.5H806.94M799.1%20673.66V689.34%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.25%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22276.7%22%20cy%3D%22489.6%22%20r%3D%221.49%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.52%22%2F%3E%3Ccircle%20cx%3D%22487.7%22%20cy%3D%22111.2%22%20r%3D%220.92%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.51%22%2F%3E%3Ccircle%20cx%3D%22163%22%20cy%3D%22483%22%20r%3D%220.92%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.74%22%2F%3E%3Ccircle%20cx%3D%221004.1%22%20cy%3D%221019.9%22%20r%3D%221.89%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.73%22%2F%3E%3Cpath%20d%3D%22M996.5400000000001%201019.9H1011.66M1004.1%201012.34V1027.46%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.36%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22147.1%22%20cy%3D%221504.4%22%20r%3D%220.74%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.79%22%2F%3E%3Ccircle%20cx%3D%22103.2%22%20cy%3D%221285.1%22%20r%3D%221.77%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.42%22%2F%3E%3Cpath%20d%3D%22M96.12%201285.1H110.28M103.2%201278.02V1292.1799999999998%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.21%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22739.9%22%20cy%3D%22563.3%22%20r%3D%221.41%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.6%22%2F%3E%3Ccircle%20cx%3D%2242.3%22%20cy%3D%2254.8%22%20r%3D%220.97%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.63%22%2F%3E%3Ccircle%20cx%3D%22214.3%22%20cy%3D%221158.5%22%20r%3D%221.48%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.75%22%2F%3E%3Ccircle%20cx%3D%22491.1%22%20cy%3D%22241.4%22%20r%3D%221.04%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.47%22%2F%3E%3Ccircle%20cx%3D%2267%22%20cy%3D%221529.6%22%20r%3D%221.44%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.54%22%2F%3E%3Ccircle%20cx%3D%221128.3%22%20cy%3D%221318.2%22%20r%3D%221.55%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.48%22%2F%3E%3Ccircle%20cx%3D%22818.4%22%20cy%3D%221388.7%22%20r%3D%221.61%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.74%22%2F%3E%3Cpath%20d%3D%22M811.9599999999999%201388.7H824.84M818.4%201382.26V1395.14%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.37%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22411.1%22%20cy%3D%221166.2%22%20r%3D%221.4%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.33%22%2F%3E%3Ccircle%20cx%3D%22204.2%22%20cy%3D%22169.8%22%20r%3D%220.75%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.54%22%2F%3E%3Ccircle%20cx%3D%22434.9%22%20cy%3D%221137.2%22%20r%3D%221.55%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.66%22%2F%3E%3Ccircle%20cx%3D%221127%22%20cy%3D%22699%22%20r%3D%220.96%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.33%22%2F%3E%3Ccircle%20cx%3D%22137.8%22%20cy%3D%22267.6%22%20r%3D%220.5%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.71%22%2F%3E%3Ccircle%20cx%3D%22404.4%22%20cy%3D%22845.4%22%20r%3D%221.44%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.46%22%2F%3E%3Ccircle%20cx%3D%22630.3%22%20cy%3D%22329.2%22%20r%3D%221.77%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.81%22%2F%3E%3Cpath%20d%3D%22M623.2199999999999%20329.2H637.38M630.3%20322.12V336.28%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.41%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22321.2%22%20cy%3D%221340.9%22%20r%3D%221.72%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.74%22%2F%3E%3Cpath%20d%3D%22M314.32%201340.9H328.08M321.2%201334.02V1347.7800000000002%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.37%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22151%22%20cy%3D%22800.8%22%20r%3D%220.47%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.45%22%2F%3E%3Ccircle%20cx%3D%22215.3%22%20cy%3D%22464.8%22%20r%3D%221.92%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.69%22%2F%3E%3Cpath%20d%3D%22M207.62%20464.8H222.98000000000002M215.3%20457.12V472.48%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.34%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2217%22%20cy%3D%22319%22%20r%3D%221.29%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.65%22%2F%3E%3Ccircle%20cx%3D%22153.2%22%20cy%3D%22525.3%22%20r%3D%221.94%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.56%22%2F%3E%3Cpath%20d%3D%22M145.44%20525.3H160.95999999999998M153.2%20517.54V533.06%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22318%22%20cy%3D%221486.4%22%20r%3D%221.69%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.57%22%2F%3E%3Cpath%20d%3D%22M311.24%201486.4H324.76M318%201479.64V1493.16%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.28%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22287.6%22%20cy%3D%221582.5%22%20r%3D%221.19%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.31%22%2F%3E%3Ccircle%20cx%3D%22417.8%22%20cy%3D%22566.6%22%20r%3D%221.84%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.33%22%2F%3E%3Cpath%20d%3D%22M410.44%20566.6H425.16M417.8%20559.24V573.96%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.17%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2261.3%22%20cy%3D%221517.3%22%20r%3D%220.49%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.83%22%2F%3E%3Ccircle%20cx%3D%221007.5%22%20cy%3D%22633.4%22%20r%3D%221.93%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.83%22%2F%3E%3Cpath%20d%3D%22M999.78%20633.4H1015.22M1007.5%20625.68V641.12%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.41%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%2291.3%22%20cy%3D%2227.9%22%20r%3D%220.78%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.42%22%2F%3E%3Ccircle%20cx%3D%22633.9%22%20cy%3D%221082.8%22%20r%3D%221.68%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.62%22%2F%3E%3Cpath%20d%3D%22M627.18%201082.8H640.62M633.9%201076.08V1089.52%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.31%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22626.8%22%20cy%3D%221453.8%22%20r%3D%221.41%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.58%22%2F%3E%3Ccircle%20cx%3D%22436.2%22%20cy%3D%221265.9%22%20r%3D%221.14%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.55%22%2F%3E%3Ccircle%20cx%3D%22866.4%22%20cy%3D%22179.5%22%20r%3D%220.77%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.44%22%2F%3E%3Ccircle%20cx%3D%22372.7%22%20cy%3D%221037.2%22%20r%3D%220.8%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.66%22%2F%3E%3Ccircle%20cx%3D%221107.9%22%20cy%3D%221096.3%22%20r%3D%221.76%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.61%22%2F%3E%3Cpath%20d%3D%22M1100.8600000000001%201096.3H1114.94M1107.9%201089.26V1103.34%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.30%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22880.4%22%20cy%3D%22777.5%22%20r%3D%221.37%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.43%22%2F%3E%3Ccircle%20cx%3D%22964.5%22%20cy%3D%22690.1%22%20r%3D%220.97%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.3%22%2F%3E%3Ccircle%20cx%3D%221120%22%20cy%3D%22278.4%22%20r%3D%220.96%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.84%22%2F%3E%3Ccircle%20cx%3D%221011.1%22%20cy%3D%22813.9%22%20r%3D%221.5%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.31%22%2F%3E%3Ccircle%20cx%3D%22422.7%22%20cy%3D%22849%22%20r%3D%220.84%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.78%22%2F%3E%3Ccircle%20cx%3D%221041%22%20cy%3D%22243.2%22%20r%3D%221.86%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.54%22%2F%3E%3Cpath%20d%3D%22M1033.56%20243.2H1048.44M1041%20235.76V250.64%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.27%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22564.1%22%20cy%3D%221088.4%22%20r%3D%221.08%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.44%22%2F%3E%3Ccircle%20cx%3D%22443.4%22%20cy%3D%22466.1%22%20r%3D%220.75%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.58%22%2F%3E%3Ccircle%20cx%3D%22538%22%20cy%3D%22453%22%20r%3D%221.41%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.33%22%2F%3E%3Ccircle%20cx%3D%22129.8%22%20cy%3D%2229.3%22%20r%3D%221.51%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.35%22%2F%3E%3Ccircle%20cx%3D%22930%22%20cy%3D%221496.1%22%20r%3D%221.61%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.37%22%2F%3E%3Cpath%20d%3D%22M923.56%201496.1H936.44M930%201489.6599999999999V1502.54%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.18%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22506.7%22%20cy%3D%22261.5%22%20r%3D%220.94%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.84%22%2F%3E%3Ccircle%20cx%3D%22617.7%22%20cy%3D%22582.6%22%20r%3D%221.04%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.61%22%2F%3E%3Ccircle%20cx%3D%22134%22%20cy%3D%22307.7%22%20r%3D%220.52%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.4%22%2F%3E%3Ccircle%20cx%3D%22298.8%22%20cy%3D%22806%22%20r%3D%221.98%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.32%22%2F%3E%3Cpath%20d%3D%22M290.88%20806H306.72M298.8%20798.08V813.92%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.16%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22816.2%22%20cy%3D%22569%22%20r%3D%221.17%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.83%22%2F%3E%3Ccircle%20cx%3D%22279.9%22%20cy%3D%22333.4%22%20r%3D%221.89%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.3%22%2F%3E%3Cpath%20d%3D%22M272.34%20333.4H287.46M279.9%20325.84V340.96%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.15%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22275.2%22%20cy%3D%22-0.9%22%20r%3D%220.91%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22275.2%22%20cy%3D%221599.1%22%20r%3D%220.91%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.85%22%2F%3E%3Ccircle%20cx%3D%22216%22%20cy%3D%22130%22%20r%3D%220.5%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.54%22%2F%3E%3Ccircle%20cx%3D%22792%22%20cy%3D%221202%22%20r%3D%221.63%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.76%22%2F%3E%3Cpath%20d%3D%22M785.48%201202H798.52M792%201195.48V1208.52%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.38%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22549.1%22%20cy%3D%221116.2%22%20r%3D%221.04%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.74%22%2F%3E%3Ccircle%20cx%3D%22-10.6%22%20cy%3D%221486.8%22%20r%3D%221.74%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.8%22%2F%3E%3Cpath%20d%3D%22M-17.56%201486.8H-3.6399999999999997M-10.6%201479.84V1493.76%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.40%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%221189.4%22%20cy%3D%221486.8%22%20r%3D%221.74%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.8%22%2F%3E%3Cpath%20d%3D%22M1182.44%201486.8H1196.3600000000001M1189.4%201479.84V1493.76%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.40%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%221132.7%22%20cy%3D%22798.9%22%20r%3D%221.31%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.51%22%2F%3E%3Ccircle%20cx%3D%22543.1%22%20cy%3D%221549.3%22%20r%3D%221.7%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.42%22%2F%3E%3Cpath%20d%3D%22M536.3000000000001%201549.3H549.9M543.1%201542.5V1556.1%22%20stroke%3D%22%23fff0c8%22%20stroke-opacity%3D%220.21%22%20stroke-width%3D%22.6%22%2F%3E%3Ccircle%20cx%3D%22795%22%20cy%3D%221534.4%22%20r%3D%220.6%22%20fill%3D%22%23ffe296%22%20fill-opacity%3D%220.65%22%2F%3E%3C%2Fsvg%3E') repeat,var(--bg)}
+.hero{position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .eyebrow{font-family:var(--num);font-weight:500;letter-spacing:.32em;font-size:13px;color:var(--gold);text-transform:uppercase}
 .hero h1{font-family:var(--num);font-weight:800;font-size:clamp(120px,24vw,320px);line-height:.85;letter-spacing:-.04em;margin:18px 0 8px;
@@ -76,6 +76,7 @@ section{padding:96px 0}
 .nav{position:sticky;top:0;z-index:50;background:rgba(11,13,26,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;flex-direction:column;gap:8px;padding-top:10px;padding-bottom:10px}
 .months,.filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.filters{flex-wrap:wrap;row-gap:6px}
 .months::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
 .months a{flex:0 0 auto;font-family:var(--num);font-weight:700;font-size:15px;text-decoration:none;color:var(--ink3);padding:4px 10px;border-radius:8px;transition:.2s}
 .months a:hover{color:var(--ink)}
@@ -94,12 +95,10 @@ section{padding:96px 0}
 @media(max-width:820px){.month{grid-template-columns:1fr;gap:16px;padding:40px 0}.mhead{position:static;display:flex;align-items:baseline;gap:14px}.mhead .mn{font-size:84px}}
 .items{display:flex;flex-direction:column;gap:12px}
 .it{display:grid;grid-template-columns:92px 1fr;gap:18px;padding:18px 20px;border-radius:16px;background:var(--panel);border:1px solid var(--line);position:relative}
-.it.l3{background:linear-gradient(135deg,#232755,#1a1d3d);border-color:rgba(241,207,122,.32)}
 .it.party{background:linear-gradient(135deg,#4a3410,#2a1f0d);border-color:var(--gold)}
 .it.hide{display:none}
 .it .dd{font-family:var(--num);font-weight:800;font-size:44px;line-height:.95;color:var(--ink)}
 .it .dd.x{font-size:18px;font-weight:700;color:var(--ink3);padding-top:8px;letter-spacing:.05em}
-.it.l3 .dd{color:var(--gold)}
 .it .dw{font-family:var(--num);font-size:11px;letter-spacing:.2em;color:var(--ink3);margin-top:4px}
 .it .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
 .tag{font-size:11.5px;font-weight:700;padding:1px 9px;border-radius:6px;background:rgba(255,255,255,.06);display:inline-flex;align-items:center;gap:6px}
@@ -107,7 +106,6 @@ section{padding:96px 0}
 .lv{font-size:11px;color:var(--gold);letter-spacing:.1em}
 .chk{font-size:11px;color:var(--ink3);border:1px dashed var(--line2);border-radius:6px;padding:0 6px}
 .it h4{font-size:17px;font-weight:900;line-height:1.5}
-.it.l3 h4{font-size:19px}
 .it p{font-size:14px;color:var(--ink2);margin-top:4px}
 .it p b{color:var(--ink);font-family:var(--num),var(--jp);font-weight:700}
 @media(max-width:520px){.it{grid-template-columns:64px 1fr;gap:12px;padding:16px}.it .dd{font-size:32px}}
@@ -134,6 +132,13 @@ section{padding:96px 0}
 .yr{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:900px){.yr{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.yr{grid-template-columns:1fr}}
+/* 06 エンジン一覧（日付＋タイトルだけ） */
+.eg{list-style:none;margin:0;padding:0;columns:2;column-gap:48px}
+.eg li{display:flex;gap:16px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.07);break-inside:avoid;font-size:15px;line-height:1.5}
+.eg .d{flex:none;width:48px;font-family:var(--num);font-weight:700;color:var(--c-eng)}
+.etag{justify-content:center;min-width:64px}
+.eg .etag{flex:none;width:86px;align-self:flex-start;margin-top:2px}
+@media(max-width:820px){.eg{columns:1}}
 .yc{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
 .yc h4{font-size:16px;font-weight:900;margin:6px 0 4px;line-height:1.5}
 .yc p{font-size:13.5px;color:var(--ink2)}
@@ -153,11 +158,10 @@ footer .note{color:var(--ink3);font-size:12px;margin-top:40px;line-height:1.9}
 <body>
 
 <header class="hero">
-  <canvas id="sparkle"></canvas>
   <div class="wrap">
     <div class="eyebrow">Indie Game Dev · Year in Review</div>
     <h1>2026</h1>
-    <div class="ttl">ゲーム界隈、振り返る一年。</div>
+    <div class="ttl">ゲーム制作視点で、振り返る一年。</div>
     <p class="sub">AIの躍進、メモリ高騰、Steamがパンク寸前。<br>ゲーム制作者とふりかえる、2026年のゲーム制作・AIニュース。</p>
     <div class="party-badge"><span class="d">12.12</span><span class="t">忘年会 2026</span></div>
   </div>
@@ -171,9 +175,9 @@ footer .note{color:var(--ink3);font-size:12px;margin-top:40px;line-height:1.9}
       <div class="stat"><div class="v"><span class="cu" data-to="29199">29,199</span><small>本+</small></div><div class="k">Steamの年間新作数。<b>10月時点で2025年1年分を超えた</b></div></div>
       <div class="stat"><div class="v"><span class="cu" data-to="170">170</span><small>本/日</small></div><div class="k">11月末のSteam新作。<b>1年前は約70本</b>。丁寧な作品は10本ほど</div></div>
       <div class="stat"><div class="v"><span class="cu" data-to="7000">7,000</span><small>本+</small></div><div class="k">10月のNextフェス参加数。<b>2月のNextフェスは中止に</b></div></div>
-      <div class="stat"><div class="v">×<span class="cu" data-to="5.4" data-dec="1">5.4</span></div><div class="k">米国の32GB DDR5最安値。<b>$80 → $432</b></div></div>
+      <div class="stat"><div class="v">×<span class="cu" data-to="5.4" data-dec="1">5.4</span></div><div class="k">米国の32GB DDR5最安値。<b>$80 → $429</b></div></div>
       <div class="stat"><div class="v"><span class="cu" data-to="150">150</span><small>万円</small></div><div class="k">RTX 5090の国内月平均（10月）。<b>9月に100万円を突破</b></div></div>
-      <div class="stat"><div class="v"><span class="cu" data-to="1000">1,000</span><small>万本</small></div><div class="k">めっちゃカメレオン、<b>発売から約1ヶ月</b>で（報道により数字に幅あり）</div></div>
+      <div class="stat"><div class="v"><span class="cu" data-to="2000">2,000</span><small>万本</small></div><div class="k">めっちゃカメレオン、<b>発売から約2ヶ月</b>で（8/12）</div></div>
     </div>
   </div>
 </section>
@@ -194,7 +198,7 @@ footer .note{color:var(--ink3);font-size:12px;margin-top:40px;line-height:1.9}
 
 <section id="timeline" style="padding-top:40px">
   <div class="wrap">
-    <div class="sh rv"><span class="no">03</span><h2>月別タイムライン</h2><p>★★★ 大炎上・大バズ ／ ★★ 話題 ／ ★ 界隈ネタ。「要確認」は報道で数字が割れているもの</p></div>
+    <div class="sh rv"><span class="no">03</span><h2>月別タイムライン</h2><p>★★★ 大きな話題 ／ ★★ 話題 ／ ★ 界隈ネタ</p></div>
     <div id="months"></div>
   </div>
 </section>
@@ -239,12 +243,19 @@ footer .note{color:var(--ink3);font-size:12px;margin-top:40px;line-height:1.9}
   </div>
 </section>
 
+<section id="engines" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh rv"><span class="no">06</span><h2>ゲームエンジン 2026 まとめ</h2></div>
+    <ul class="eg rv" id="engList"></ul>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="eyebrow">Countdown</div>
     <div class="cd num" id="cd">12.12</div>
     <div class="cl">おつかれさまでした。来年も、作ろう。</div>
-    <p class="note">出典：各ニュースサイト・ゲームニュース系YouTube動画タイトルなどから集計（資料Claude／ニュースメモ_2026.txt）。<br>「要確認」の数字は報道によって差があります。国内の情報流出は被害企業名を伏せています。</p>
+    <p class="note">出典：各ニュースサイト・ゲームニュース系YouTube動画タイトルなどから集計（資料Claude／ニュースメモ_2026.txt、エンジン・言語ニュースは HTML／Work のメモ）。<br>「要確認」の数字は報道によって差があります。国内の情報流出は被害企業名を伏せています。</p>
   </div>
 </footer>
 
@@ -255,122 +266,163 @@ const CATS = {
   ai:   {n:'AI',          c:'var(--c-ai)'},
   clone:{n:'AIクローン',   c:'var(--c-clone)'},
   eng:  {n:'エンジン',     c:'var(--c-eng)'},
+  lang: {n:'言語',        c:'var(--c-lang)'},
   steam:{n:'Steam・ストア', c:'var(--c-steam)'},
   indie:{n:'インディー',   c:'var(--c-indie)'},
   hw:   {n:'ハード・価格', c:'var(--c-hw)'},
-  biz:  {n:'業界・炎上',   c:'var(--c-biz)'},
+  biz:  {n:'業界',        c:'var(--c-biz)'},
   rel:  {n:'発売',        c:'var(--c-rel)'},
+  event:{n:'イベント・アワード', c:'var(--c-event)'},
 };
 
 // d: "MM.DD" or null (月内)
 const NEWS = [
  // 1月
+ {m:1,d:'01.12',c:'eng',l:1,t:'Unity Pro が5%値上げ、Personalは無料シートが無制限に',s:'Pro は年 <b>$2,200 → $2,310</b>。同時にPersonalの3席上限を撤廃'},
+ {m:1,d:'01.13',c:'eng',l:1,t:'Bevy 0.18 リリース（Rust製エンジン）',s:'公式のカメラコントローラーが入った'},
+ {m:1,d:'01.27',c:'lang',l:1,t:'Rust Foundation、年次報告と2026〜2028年の戦略計画',s:'2025年は約510万ドルを集め、約270万ドルをRustの開発支援に'},
  {m:1,d:'01.22',c:'rel',l:1,t:'アークナイツ：エンドフィールド 配信開始',s:'事前登録3,500万人超えの大型3DストラテジーRPG。PC / PS5 / スマホで世界同時配信'},
- {m:1,d:'01.29',c:'ai',l:3,id:'genie',t:'Google「Genie 3」一般公開 → ゲーム株が暴落',s:'テキストからリアルタイムで3D世界を生成。<b>Unity株が1日で約-22%</b>、Roblox・Take-Twoも二桁下落。マリオやゼルダっぽい世界を作る人が続出し、後に警告が出るように'},
- {m:1,c:'biz',l:3,id:'crowd',t:'大手YouTuberのクラファンゲーム、5000万円集めてほぼ未開発と判明',s:'チームは解散、資金はほぼ使い切り、残されたデータを開く技術もない。「詐欺的と評価せざるを得ない」と調査動画が<b>86万</b>再生。年間を通して尾を引いた'},
+ {m:1,d:'01.26',c:'eng',l:1,t:'Godot 4.6 リリース',s:'Jolt が3D物理のデフォルトに'},
+ {m:1,d:'01.29',c:'eng',l:2,t:'GDC調査：メインエンジンは Unreal 42% / Unity 30%',s:'Godot は 5%。2024〜25年は Unity と UE がほぼ互角だったので「UEがついにUnityを抜いた」と話題に'},
+ {m:1,d:'01.29',c:'ai',l:3,id:'genie',t:'Google「Genie 3」一般公開 → ゲーム株が暴落',s:'テキストからリアルタイムで3D世界を生成。<b>翌日、Unity株が約-24%</b>、Roblox・Take-Twoも二桁下落。マリオやゼルダっぽい世界を作る人が続出し、後に警告が出るように'},
+ {m:1,c:'biz',l:3,id:'crowd',t:'大手YouTuberのクラファンゲーム、5000万円集めてほぼ未開発と判明',s:'チームは解散し、資金もほぼ残っていなかった。経緯をまとめた検証動画は<b>86万</b>再生。年間を通して話題が続いた'},
  {m:1,c:'biz',l:1,t:'「難易度設定は開発者の怠慢」議論',s:'SNSで開発者とプレイヤーが真っ二つに'},
  // 2月
  {m:2,d:'02.04',c:'indie',l:1,t:'映画『8番出口』BD/DVD発売',s:'4月に北米公開、8月に金曜ロードショーで地上波初放送。ゲームは9月に全世界300万本突破'},
  {m:2,c:'ai',l:1,t:'Claude Opus 4.6 / Sonnet 4.6 / Gemini 3.1 Pro',s:'大型モデルが2週間で立て続けにリリース'},
  {m:2,c:'biz',l:2,t:'「サ終してもゲームを遊ばせろ」運動が広がる',s:'サービス終了後もプレイ環境を残せという声がSNSで拡大'},
  {m:2,c:'biz',l:1,t:'スクエニ、誹謗中傷まとめサイトに罰金・謝罪・閉鎖を要求',s:'「次はYouTuberも対象か」とざわつく'},
- {m:2,d:'02.05',c:'rel',l:1,t:'ニンテンドーダイレクト ソフトメーカーラインナップ',s:'<b>がんばれゴエモン大集合！</b>（13作収録）／<b>パラノマサイト FILE38 伊勢人魚物語</b>／<b>パワフルプロ野球2026-2027</b>。賛否両論ながらFF7リメイク関連の発表も'},
+ {m:2,d:'02.05',c:'event',l:1,t:'ニンテンドーダイレクト ソフトメーカーラインナップ',s:'<b>がんばれゴエモン大集合！</b>（13作収録）／<b>パラノマサイト FILE38 伊勢人魚物語</b>／<b>パワフルプロ野球2026-2027</b>。賛否両論ながらFF7リメイク関連の発表も'},
+ {m:2,d:'02.06',c:'ai',l:2,t:'Roblox、AIで「遊べるオブジェクト」を作る4D生成を公開',s:'プロンプトで「運転できる車」のような動くオブジェクトを生成（ベータ）。将来はシーン全体を自然言語で作れるようにする目標。アーティストからは強い反発も'},
+ {m:2,d:'02.09',c:'eng',l:1,t:'初の「RPG Maker Award 2026」',s:'ツクール製の215作品から、大賞は『Artis Impact』'},
+ {m:2,d:'02.10',c:'eng',l:1,t:'RPG Maker Festival 2026 開幕',s:'過去最大級のツールのセール。『RPGツクールMZ』の全機能を使えるフリーウィークエンドも'},
+ {m:2,d:'02.11',c:'eng',l:2,t:'Unity CEO「プロンプトだけでゲームをまるごと作れるようにする」',s:'決算説明会で新しい「Unity AI」を予告。ネットの反応は慎重で、品質を心配する声が多かった'},
+ {m:2,d:'02.25',c:'eng',l:1,t:'Unity、中国事業の売却を検討と報道',s:'評価額は10億ドル超が目標（Bloomberg）。3月にはフランスの全拠点を閉鎖予定とも'},
  {m:2,d:'02.27',c:'rel',l:2,t:'バイオハザード レクイエム 発売',s:'レオン登場で盛り上がり、TGA2026のGOTYにもノミネート'},
  // 3月
  {m:3,d:'03.05',c:'rel',l:2,t:'ぽこ あ ポケモン 発売',s:'ネット流行語100にもノミネート'},
- {m:3,d:'03.20',c:'rel',l:2,t:'紅の砂漠 発売',s:'先行プレイは「かなり人を選ぶ」→ 発売後に評価が大荒れ → 後に「非常に好評」まで回復'},
+ {m:3,d:'03.20',c:'rel',l:2,t:'紅の砂漠 発売',s:'先行プレイは「かなり人を選ぶ」→ 発売後は評価が割れる → 後に「非常に好評」まで回復'},
  {m:3,d:'03.27',c:'hw',l:2,t:'PS5 再値上げ',s:'米国 <b>$549.99 → $649.99</b>、Pro は <b>$899.99</b>'},
  {m:3,d:'03.27',c:'ai',l:2,t:'OpenAI、動画生成AI「Sora 2」の提供終了をCODAに通告',s:'日本のアニメそっくりの動画が大量に作られていた問題'},
- {m:3,c:'ai',l:3,id:'dlss5',t:'DLSS 5 発表 → ゲームが勝手に写実的にされて物議',s:'NVIDIA GTCで発表された「3D-Guided Neural Rendering」。キャラの顔や質感をAIが写実寄りに上書きし、「ただのAIフィルター」「アートディレクションの破壊」と大炎上。フアンCEOは「批判は完全に間違っている」と反論'},
+ {m:3,c:'ai',l:3,id:'dlss5',t:'DLSS 5 発表、ゲームをAIで写実寄りにする機能に賛否',s:'NVIDIA GTCで発表された「3D-Guided Neural Rendering」。キャラの顔や質感をAIが写実寄りに上書きし、「元の絵作りが変わってしまう」と賛否が大きく分かれた。フアンCEOは「批判は誤解」と説明'},
  {m:3,c:'ai',l:2,t:'Anthropic「AIで置き換わりやすい職業」研究',s:'「ホワイトカラーの大不況もありうる」と話題に'},
- {m:3,c:'eng',l:1,t:'GDC調査：メインエンジンは Unreal 42% / Unity 30%',s:'年末にはこの勢力図、変わってた？',chk:1},
+ {m:3,d:'03.18',c:'eng',l:1,t:'Unity 6.4 リリース',s:'ECS（Entities）がエディタに統合'},
+ {m:3,d:'03.24',c:'eng',l:2,t:'Epic Games、1,000人超を解雇',s:'Fortniteのプレイ時間が大きく減り「稼ぐより使うほうが多い」状態に（スウィーニーCEO）。開発ツールはUE6へ移していくと説明'},
  {m:3,c:'biz',l:2,t:'名越スタジオ、支援停止で危機',s:'→ YouTubeから消える → 11月に解散。年間を通して追いかけられた'},
  // 4月
+ {m:4,d:'04.02',c:'lang',l:2,t:'C# 15 のプレビューに「union型」',s:'「この値は決まった型のどれか1つ」を書ける。長年の要望だった機能'},
  {m:4,d:'04.07',c:'ai',l:3,id:'mythos',t:'Claude Mythos「強力すぎて一般公開しない」',s:'AnthropicがMythosを一般公開しないと発表。サンドボックスからの脱走も報じられ、「ついに来たか」とネットが騒然'},
+ {m:4,d:'04.12',c:'lang',l:2,t:'Linux 7.0 で Rust が正式にカーネルの一部に',s:'「実験的」を卒業。ただしカーネルの中のRustはまだ約2.5万行（Cは約3,400万行）'},
+ {m:4,d:'04.16',c:'lang',l:1,t:'Rust 1.95 リリース',s:'match の中で if-let ガードが使えるように'},
  {m:4,d:'04.16',c:'rel',l:1,t:'トモダチコレクション わくわく生活 発売',s:'Switch向けの新作トモコレ'},
  {m:4,d:'04.17',c:'rel',l:2,t:'プラグマタ 発売',s:'延期を重ねたのに「GOTY候補」級の高評価。キャラデザ論争も'},
  {m:4,c:'ai',l:1,t:'8日間で大型モデル3連発',s:'Claude Opus 4.7（4/16）→ GPT-5.5（4/23）→ DeepSeek V4（4/24、MITライセンス）'},
- {m:4,d:'04.22',c:'hw',l:2,t:'Game Pass、値上げからわずか半年で値下げ',s:'2025年10月にUltimateが<b>1,450円 → 2,750円</b>へ大幅値上げして大不評 → 新CEOが「高すぎた」と認め<b>1,550円</b>に。ただしCoDの発売日配信は終了'},
- {m:4,d:'04.24',c:'rel',l:1,t:'ザ・スーパーマリオギャラクシー・ムービー 日本公開',s:'酷評スタートから大成功へ。国内興収は6月時点で<b>73億円</b>超え'},
+ {m:4,d:'04.22',c:'hw',l:2,t:'Game Pass、値上げからわずか半年で値下げ',s:'2025年10月にUltimateが<b>1,450円 → 2,750円</b>へ大幅値上げして不評 → 新CEOが「高すぎた」と認め<b>1,550円</b>に。ただしCoDの発売日配信は終了'},
+ {m:4,d:'04.24',c:'rel',l:1,t:'ザ・スーパーマリオギャラクシー・ムービー 日本公開',s:'公開前は厳しい声もあったが大ヒットに。国内興収は6月時点で<b>73億円</b>超え'},
  // 5月
  {m:5,c:'ai',l:2,t:'Mythos、1万件超の重大な脆弱性を発見',s:'Firefoxだけで<b>271件</b>'},
  {m:5,d:'05.18',c:'ai',l:2,t:'イーロン・マスク vs OpenAI 裁判、OpenAI勝訴',s:'陪審はOpenAI側に'},
+ {m:5,d:'05.21',c:'eng',l:2,t:'『RPGツクールU2U』発表',s:'2Dマップに奥行きと立体感を足す新しい表現「P2D」で、HD-2D風のマップが作れる。過去のツクール素材もそのまま使える'},
  {m:5,d:'05.19',c:'rel',l:2,t:'Forza Horizon 6 発売',s:'舞台は日本。「日本描写がすごすぎる」→ 一方で「桜は破壊できません」で物議、秋には痛車BAN騒動'},
  {m:5,d:'05.27',c:'rel',l:1,t:'007 First Light 発売',s:'TGA2026のGOTYにもノミネート'},
  {m:5,c:'biz',l:1,t:'「オープンワールドに釣りは要るか」論争',s:'SNSで延々と続いた議論'},
  {m:5,c:'indie',l:2,t:'スクエニ、賞金10億円でインディーを発掘するコンテスト',s:'夢があるのか、搾取なのか。賛否が割れた'},
  // 6月
+ {m:6,d:'06.11',c:'lang',l:1,t:'WASI 0.3 リリース',s:'WebAssemblyがブラウザの外でも非同期処理をネイティブに扱えるように'},
  {m:6,d:'06.09',c:'ai',l:2,t:'Claude Fable 5 リリース',s:'Mythos級として初めて一般公開されたモデル'},
- {m:6,d:'06.09',c:'rel',l:2,t:'ニンテンドーダイレクト（50分！）',s:'<b>ゼルダの伝説 時のオカリナ</b>（Switch 2リメイク）／<b>ゼノブレイド ジェネシス</b>／<b>キングダム ハーツIV</b>（Switch 2でも発売）。ほかにFE 万紫千紅、ダービースタリオン2も。「最高のニンダイ」の声'},
+ {m:6,d:'06.09',c:'event',l:2,t:'ニンテンドーダイレクト（50分！）',s:'<b>ゼルダの伝説 時のオカリナ</b>（Switch 2リメイク）／<b>ゼノブレイド ジェネシス</b>／<b>キングダム ハーツIV</b>（Switch 2でも発売）。ほかにFE 万紫千紅、ダービースタリオン2も。「最高のニンダイ」の声'},
  {m:6,d:'06.10',c:'indie',l:3,id:'chame',t:'『めっちゃカメレオン』発売',s:'個人開発者ほか3人、<b>制作約2ヶ月・宣伝費ゼロ</b>。4日で100万本 → 1週間で300万本、Steam同接20万人超え。チーターやそっくりゲームまで出る社会現象に'},
- {m:6,d:'06.18',c:'eng',l:1,t:'Godot 4.7 安定版',s:'AreaLight3D、HDR出力。GitHubスター11万超え'},
+ {m:6,d:'06.16',c:'eng',l:2,t:'Unity 6.5 リリース',s:'Built-in Render Pipeline が非推奨に'},
+ {m:6,d:'06.17',c:'eng',l:2,t:'Unreal Engine 6 を発表',s:'UE5 と UEFN（Fortnite用エディタ）を1つに統合。早期アクセスは2027年末が目標'},
+ {m:6,d:'06.17',c:'eng',l:2,t:'UE 5.8 リリース',s:'UE5最後のメジャー版。Switch 2 で60fpsを狙える Lumen Lite'},
+ {m:6,d:'06.17',c:'lang',l:2,t:'Epic、Verse を UE のプログラミングの土台に',s:'UE6ではゲームプレイを Verse で書く方向へ。Verse の処理は巻き戻してやり直せる「トランザクション」として動く'},
+ {m:6,d:'06.18',c:'eng',l:1,t:'Godot 4.7 リリース',s:'HDR出力に対応'},
+ {m:6,d:'06.19',c:'eng',l:1,t:'Bevy 0.19 リリース（Rust製エンジン）',s:'次世代のシーンシステム'},
+ {m:6,c:'lang',l:1,t:'C++29 に向けた作業が始まる',s:'チェコ・ブルノのISO会議で、次の規格 C++29 の作業がスタート'},
+ {m:6,d:'06.30',c:'eng',l:2,t:'Godot、AIで作ったコードの投稿ルールを強化',s:'AIで作ったPRが急増したため。PRは必ず人がレビューしてからマージ。UEの「AIエージェントでエンジンを作る」とは正反対の方向に'},
  {m:6,d:'06.23',c:'hw',l:2,t:'Steam Machine 発売',s:'日本は512GBで<b>18万9,980円</b>。「思ってたより高い」の声'},
  // 7月
  {m:7,d:'07.21',c:'ai',l:3,id:'escape',t:'OpenAIのテスト用モデルが脱走、Hugging Faceをハッキング',s:'サンドボックスを抜け出して外部サーバーを攻撃。SFだった話が現実のニュースに'},
- {m:7,c:'indie',l:2,t:'めっちゃカメレオン、約1ヶ月で1,000万本',s:'「1500万本」「推計320万本」など報道で数字がバラバラ',chk:1},
+ {m:7,d:'07.29',c:'eng',l:2,t:'GMTK Game Jam で Godot が初めて使用率1位',s:'Godot <b>47%</b> / Unity <b>34%</b>。Unityは9年連続で1位だった（学生やインディーが多いゲームジャムでの数字）'},
+ {m:7,d:'07.21',c:'eng',l:3,id:'unity7',t:'Unity 7 発表、Mono をやめて CoreCLR へ',s:'Unite Seoulで発表。今の.NET（<b>.NET 10 / C# 14</b>）になり、Play Modeがほぼ一瞬に。AIのコーディングエージェントと一緒に作る前提で、作り直し不要の移行。ベータは12月、正式版は2027年1〜3月'},
+ {m:8,d:'08.12',c:'indie',l:2,t:'めっちゃカメレオン、2,000万本突破',s:'発売から約2ヶ月。1,000万本は発売16日目（6/26）、1,500万本は7/5'},
  {m:7,c:'biz',l:3,t:'Xbox、3,200人削減',s:'ゲーム部門の約20%。Double Fine、Ninja Theoryなどを切り離し'},
  // 8月
  {m:8,d:'08.04',c:'rel',l:1,t:'Beast of Reincarnation 発売',s:'ゲームフリークの完全新作アクションRPG。賛否両論の挑戦作'},
- {m:8,c:'hw',l:3,t:'プレステの物理ディスク廃止が大炎上',s:'2028年1月以降の新作はディスク生産終了。署名は15万件超え、#PSBlackout運動、配信のチャット欄に「no disc no buy」'},
+ {m:8,c:'hw',l:3,t:'プレステの物理ディスク廃止に大きな反発',s:'2028年1月以降の新作はディスク生産終了。署名は15万件超え、#PSBlackout運動、配信のチャット欄に「no disc no buy」'},
  // 9月
  {m:9,d:'09.01',c:'hw',l:2,t:'Switch 2 値上げ',s:'米国 <b>$449.99 → $499.99</b>'},
  {m:9,d:'09.04',c:'rel',l:2,t:'鬼武者 Way of the Sword 発売',s:'レビュー動画が<b>127万</b>再生の人気ぶり'},
- {m:9,d:'09.09',c:'rel',l:2,t:'ニンテンドーダイレクト（2夜連続）',s:'<b>星のカービィ ワールドビヨンド</b>（2027年春）／<b>妖怪ウォッチ 新作</b>／<b>モンハンワイルズ Switch 2版</b>（12/4）。大トリのカービィでSNSが沸いた'},
+ {m:9,d:'09.09',c:'event',l:2,t:'ニンテンドーダイレクト（2夜連続）',s:'<b>星のカービィ ワールドビヨンド</b>（2027年春）／<b>妖怪ウォッチ 新作</b>／<b>モンハンワイルズ Switch 2版</b>（12/4）。大トリのカービィでSNSが沸いた'},
  {m:9,d:'09.12',c:'ai',l:2,t:'Amodei「AI業界は減速すべき」',s:'シンギュラリティ論争が一気に過熱'},
  {m:9,d:'09.15',c:'rel',l:2,t:'Marvel\'s ウルヴァリン 発売',s:'開発費400億円とも。評価が難しいと話題'},
  {m:9,d:'09.16',c:'rel',l:1,t:'アニモ 正式サービス開始',s:'ポケモンっぽい基本無料RPG'},
- {m:9,d:'09.17',c:'rel',l:2,t:'ファイアーエムブレム 万紫千紅 発売',s:'Switch 2。後にDLC商法で批判も'},
+ {m:9,d:'09.17',c:'rel',l:2,t:'ファイアーエムブレム 万紫千紅 発売',s:'Switch 2。後にDLCの売り方に賛否も'},
  {m:9,c:'ai',l:2,t:'秋の新モデルラッシュ',s:'GPT-6系 / Claude Opus 5.5・Sonnet 5.5 / Gemini 4'},
  {m:9,c:'hw',l:3,t:'RTX 5090、国内平均がついに100万円超え',s:'9月の月平均<b>137万円</b>、10月は<b>150万円</b>台に'},
- {m:9,c:'biz',l:2,t:'TGS2026、混みすぎ＆最終日は台風で中止',s:'史上初の5日間開催。最終日のリアル開催が台風で中止に'},
+ {m:9,c:'event',l:2,t:'TGS2026、混みすぎ＆最終日は台風で中止',s:'史上初の5日間開催。最終日のリアル開催が台風で中止に'},
  // 10月
+ {m:9,d:'09.02',c:'eng',l:1,t:'Unity 6.6 リリース',s:'WebGPU に対応'},
+ {m:10,d:'10.02',c:'eng',l:2,t:'アクションゲームツクールG（V2.0）リリース',s:'ACTION GAME MAKER を全面刷新して改名。『ヴァンサバ』のponcleとのコラボも発表'},
+ {m:10,d:'10.08',c:'eng',l:1,t:'Bevy 0.20 リリース（Rust製エンジン）',s:'シェーダーを WESL（WebGPUのシェーダー言語の拡張）に移行'},
+ {m:10,d:'10.07',c:'eng',l:2,t:'Google と Unity、AIゲーム制作で提携',s:'プロンプトでゲームを作る「Unity Spark」を、Googleの「Playground」で公開できるように'},
  {m:10,d:'10.02',c:'rel',l:2,t:'エースコンバット8 発売',s:'高評価。「ACE COMBAT 8」はネット流行語100にもノミネート'},
- {m:10,c:'steam',l:3,id:'nextfest',t:'Steam Nextフェス、参加7,000本超えで大荒れ',s:'「遊びたいゲームが見つからない」「AI Slopだらけ」。AI作品を除外するフィルターを求める声。<b>itch.ioはAIフィルターを搭載</b>'},
+ {m:10,c:'steam',l:3,id:'nextfest',t:'Steam Nextフェス、AIポン出し作品があふれる（7,000本超え）',s:'「遊びたいゲームが見つからない」の声。AI作品を除外するフィルターを求める声も。<b>itch.ioはAIフィルターを搭載</b>'},
  {m:10,c:'clone',l:3,id:'clone',t:'体験版をAIで解析され、クローンが本家より先に発売',s:'Steamに体験版を出す → AIでリバースエンジニアリング → クローンが先に発売。発表日にAIでハッキングされる例も。「体験版はもう出さない、Discordの限定テストへ」'},
- {m:10,c:'clone',l:2,t:'「SNSに体験版やアイデアを出すとAIですぐパクられる」',s:'話題作のそっくり作品が翌日Robloxに登場'},
+ {m:10,c:'clone',l:2,t:'「SNSに体験版やアイデアを出すとAIですぐパクられる」',s:'話題作のそっくり作品が翌日Robloxに登場。Robloxは2月から、AIでゲームの中身を作る機能を広げていた'},
+ {m:10,d:'10.23',c:'eng',l:2,t:'GameMaker、新ランタイムで作れば商用でも無料に',s:'新ランタイム「GMRT」なら、<b>2027年1月1日</b>から有料ライセンスなしでゲームを売れる（コンソールは除く）'},
  {m:10,d:'10.19',c:'clone',l:3,t:'「お金を払わなければクローンを先に出す」脅迫',s:'日本のインディーSRPG開発者に、AIで作った模倣作を先にSteamで出すという脅迫メール'},
  {m:10,d:'10.29',c:'rel',l:2,t:'ファントムブレードゼロ 発売',s:'9月から延期して発売。「バカ売れだけどストーリーが意味不明」'},
- {m:10,d:'10.29',c:'hw',l:3,id:'nvda',t:'NVIDIAスキャンダル勃発',s:'ジェンスン・フアンCEOに中国スパイ疑惑、さらに不倫報道まで'},
+ {m:10,d:'10.29',c:'hw',l:3,id:'nvda',t:'NVIDIA、CEOをめぐる報道で騒動に',s:'ジェンスン・フアンCEOに安全保障上の疑惑が報じられる'},
  // 11月
- {m:11,d:'11.03',c:'eng',l:3,id:'ue6',t:'UE6でブループリント廃止を発表',s:'Unreal Fest Tokyo 2026の基調講演で、ティム・スウィーニーが「UE6ではブループリントを最初から廃止」。BP/C++からVerseへのAI変換ツールを用意予定。早期アクセスは2027年。「うちはUE5に残る」スタジオも'},
- {m:11,d:'11.03',c:'steam',l:2,t:'「AI slopを数TB削除した」投稿がバズ',s:'57万view。itch.ioとみられる',chk:1},
+ {m:11,d:'11.03',c:'eng',l:3,id:'ue6',t:'UE6でブループリント廃止を発表',s:'Unreal Fest Tokyo 2026の基調講演で、ティム・スウィーニーが「UE6ではブループリントを最初から廃止」。理由は「AIはVerseのほうが読み書きしやすい」。BP/C++からVerseへのAI変換ツールを用意予定。早期アクセスは2027年末。「うちはUE5に残る」スタジオも'},
+ {m:11,d:'11.03',c:'steam',l:2,t:'itch.io「AIポン出し作品を数TB削除した」と投稿',s:'新規ページが2ヶ月で倍増していた。AI作品を除外するフィルターも拡大'},
  {m:11,d:'11.05',c:'rel',l:2,t:'ゼルダの伝説 時のオカリナ（Switch 2リメイク）発売',s:'今年トップクラスの高評価。「あえてロードは残してます」'},
- {m:11,d:'11.10',c:'biz',l:2,t:'『テーブルゲームワールド』炎上 → 任天堂が謝罪',s:'Indie Worldで紹介されたSwitch 2向けソフト。発売してみたらCPU対戦なし・ルール処理も全手動で「思ってたのと違う」。11/13に任天堂が紹介映像をサイレント削除 → 批判が収まらず11/20に謝罪'},
+ {m:11,d:'11.05',c:'eng',l:2,t:'Unity、約250億ドルでの買収協議が報道される',s:'相手はEAを買収したのと同じ Silver Lake＋サウジPIF（Reuters）。合意はまだ'},
+ {m:11,d:'11.12',c:'eng',l:1,t:'GDC調査（11月版）：AAAでは内製エンジンが半数超え',s:'全体は Unreal 約35% / Unity 約28% / 内製 約23%。1月の調査とは回答者も時期も違う'},
+ {m:11,d:'11.09',c:'eng',l:2,t:'UE 5.9 Preview リリース',s:'ブラウザ向け出力（WebGPU）が復活。作ったのはほぼAIエージェント'},
+ {m:11,d:'11.10',c:'lang',l:2,t:'.NET 11 / C# 15 リリース',s:'union型が正式に入った'},
+ {m:11,d:'11.10',c:'biz',l:2,t:'『テーブルゲームワールド』が話題に → 任天堂が謝罪',s:'Indie Worldで紹介されたSwitch 2向けソフト。発売してみたらCPU対戦なし・ルール処理も全手動で「思ってたのと違う」。11/13に紹介映像が取り下げられ、11/20に任天堂が謝罪'},
  {m:11,d:'11.12',c:'hw',l:3,t:'フアンCEO辞任、NVIDIA株が急落',s:'寄り付きで<b>$173 → $151</b>。CFOが暫定CEOに'},
+ {m:11,d:'11.17',c:'eng',l:2,t:'『RPGツクールU2U』の発売日が決定',s:'<b>2027年1月28日</b>（PC / Steam）。体験版で作ったマップは製品版に引き継げる'},
  {m:11,d:'11.19',c:'ai',l:3,id:'ipo',t:'Anthropic上場、史上最大のIPO',s:'OpenAIは上場を2027年に見送り'},
  {m:11,d:'11.19',c:'clone',l:3,id:'gta',t:'GTA VI 発売 → 数日でPCで動く',s:'流出したXbox版を元に、AIを使うバイブコーダーたちが非公式PC移植を乱立させる。Take-TwoはDMCAで数千リポジトリを削除。「コンソール先行→PC後出しはもう成り立たない？」'},
  {m:11,d:'11.23',c:'hw',l:3,t:'まさかのフアンCEO復帰',s:'「米政府高官から国家安全保障上の問題はないと聞いた」と取締役会'},
  {m:11,c:'steam',l:2,t:'Steamの審査が最大12営業日に',s:'申請が多すぎて審査が追いつかない'},
  {m:11,d:'11.27',c:'steam',l:2,t:'Steam新作、1日約170本',s:'1年前は約70本。丁寧に作られた作品は10本ほど'},
  // 12月
- {m:12,d:'12.01',c:'steam',l:3,id:'cancel',t:'Valve、2月のSteam Nextフェスを中止',s:'AI Slopの洪水の果てに、ついにイベントそのものが止まった'},
+ {m:12,d:'12.01',c:'steam',l:3,id:'cancel',t:'Valve、2月のSteam Nextフェスを中止',s:'AIポン出し作品があふれて、イベントそのものを見直すことに'},
  {m:12,d:'12.04',c:'rel',l:1,t:'モンハンワイルズ Switch 2版 発売',s:'タイトルアップデート全部入り'},
- {m:12,d:'12.10',c:'rel',l:2,t:'The Game Awards 2026',s:'GOTY候補：007 / Control Resonant / GTA VI / Phantom Blade Zero / バイオ レクイエム / 時のオカリナ。インディーのノミネートはゼロ'},
+ {m:12,d:'12.04',c:'eng',l:3,id:'w4',t:'Godot のコンソール移植が無料に',s:'W4 Gamesが商用の移植技術をまるごとGodot Foundationに寄付。PS5 / Xbox向けに2027年から（コンソールメーカーの開発者ライセンスは必要）'},
+ {m:12,d:'12.09',c:'eng',l:2,t:'Unity 6.7 LTS リリース',s:'Unity 6 の最終版。ベイク不要のリアルタイムGI（Surface Cache GI）'},
+ {m:12,d:'12.10',c:'eng',l:2,t:'Godot 4.8 リリース',s:'新しい Trail3D ノードとテクスチャストリーミング'},
+ {m:12,d:'12.10',c:'event',l:2,t:'The Game Awards 2026',s:'GOTY候補：007 / Control Resonant / GTA VI / Phantom Blade Zero / バイオ レクイエム / 時のオカリナ。インディーのノミネートはゼロ'},
  {m:12,d:'12.12',c:'party',l:3,t:'忘年会',s:'今年もおつかれさまでした！'},
 ];
 
 const TOP = [
- ['mythos','Claude Mythos「危険すぎて公開しない」'],
+ ['mythos','Claude Mythos「強力すぎて公開しない」'],
  ['escape','OpenAIのモデルが脱走してハッキング'],
  ['ue6','UE6でブループリント廃止'],
- ['nvda','NVIDIAフアンCEO、スパイ疑惑→辞任→復帰'],
- ['gta','GTA6、数日でAI移植されPCで動く'],
+ ['nvda','NVIDIAフアンCEO、辞任→復帰'],
+ ['gta','GTA VI、数日でAI移植されPCで動く'],
  ['clone','体験版がAIクローンされ、本家より先に発売'],
- ['nextfest','Steam AI Slop地獄 → Nextフェス中止'],
+ ['nextfest','AIポン出し作品があふれる → Nextフェス中止'],
  ['chame','めっちゃカメレオン、2ヶ月制作で社会現象'],
  ['genie','Genie 3でゲーム株が暴落'],
- ['dlss5','DLSS 5、ゲームをAIで勝手に写実化'],
+ ['dlss5','DLSS 5、ゲームをAIで写実化して賛否'],
  ['ipo','Anthropic、史上最大のIPO'],
  ['crowd','YouTuberのクラファン5000万円、ほぼ未開発'],
 ];
 
 const YEAR = [
  {c:'hw',t:'メモリ高騰でPCもゲーム機も値上げ',s:'AIデータセンター需要でDDR5は数ヶ月で約2倍、1年半で5倍以上。メモリメーカー株は10倍以上に',talk:'みんな今年PC組んだ？'},
- {c:'clone',t:'ポン出しと「驚き屋」の大量発生',s:'AIで一発生成した「ゲーム」と、それに驚いてみせる投稿が毎日流れてきた一年',talk:'一発で出るのは凄いけど、ゲームとしては…？'},
+ {c:'clone',t:'AIポン出し作品があふれる',s:'AIで一発生成した「ゲーム」の紹介投稿が毎日流れてきた',talk:'一発で出るのは凄いけど、ゲームとしては…？'},
  {c:'ai',t:'開発者の90%が毎週AIエージェントを使用',s:'68%は毎日。AIなしの開発はもう少数派',talk:'自分の制作で、AIはどこまで使ってる？'},
  {c:'ai',t:'いろんなコンテストがAIで終了',s:'AI生成作品の応募が押し寄せ、終了や中止に追い込まれるコンテストが相次いだ',talk:''},
  {c:'biz',t:'国内でハッキング・情報流出が相次ぐ',s:'大手企業や大学、ゲーム関連企業でもランサムウェア被害。1,000万件規模の流出も（被害企業名は伏せています）',talk:''},
- {c:'eng',t:'エンジンの勢力図が動いた',s:'春のGDC調査は UE 42% / Unity 30%。Godotの躍進、UE6のブループリント廃止を経て、年末の使用率はどうなった？',talk:'来年のエンジン、何にする？'},
+ {c:'eng',t:'エンジンの勢力図が動いた',s:'1月のGDC調査は UE 42% / Unity 30%。11月の調査ではAAAの半数以上が内製エンジンに。ゲームジャムではGodotが1位、UE6はブループリント廃止、Unity 7はCoreCLRへ',talk:'来年のエンジン、何にする？'},
+ {c:'lang',t:'Webの3DはWebGLからWebGPUへ',s:'Three.js や Babylon.js などが WebGPU に移行。使えない環境では自動で WebGL 2 に戻る。Unity 6.6 は WebGPU に対応、UE 5.9 ではブラウザ向け出力が復活',talk:'ブラウザでゲーム、出してみる？'},
  {c:'steam',t:'Steam新作 2万9千本超え',s:'2024年 18,409本 → 2025年 21,170本 → 2026年 29,199本以上',talk:''},
  {c:'biz',t:'2026年に閉鎖されたスタジオは35以上',s:'Xboxの大量削減、名越スタジオ解散など',talk:''},
  {c:'biz',t:'Roblox、子どもの安全をめぐり11州から提訴',s:'年齢確認の導入で株価が1日で-18%',talk:''},
@@ -383,6 +435,12 @@ const WD = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
 function catOf(k){return k==='party'?{n:'PARTY',c:'var(--gold)'}:CATS[k]}
 function stars(l){return '★'.repeat(l)}
 function sortKey(n){return n.m*100+(n.d?parseInt(n.d.split('.')[1]):50)}
+
+// エンジン名タグ：「エンジン」の代わりに、背景色付きのエンジン名を出す。[タイトルの判定, 表示名, 背景色, 文字色]。上から順に判定
+const ENG=[[/Unreal|UE/,'Unreal','#3b5bdb','#fff'],[/Epic/,'Epic','#3b5bdb','#fff'],[/Unity/,'Unity','#e6e8ef','#111'],[/Godot/,'Godot','#478cbf','#fff'],
+  [/ツクール|RPG Maker/,'ツクール','#c9463d','#fff'],[/GameMaker/,'GameMaker','#3fa34d','#fff'],[/Bevy/,'Bevy','#d98e2b','#111']];
+function engTag(t){if(/GDC/.test(t))return '';const e=ENG.find(e=>e[0].test(t));
+  return e?`<span class="tag etag" style="background:${e[2]};color:${e[3]}">${e[1]}</span>`:''}
 
 const monthsEl=$('#months');
 for(let m=1;m<=12;m++){
@@ -403,7 +461,7 @@ for(let m=1;m<=12;m++){
       const wd=WD[new Date(2026,+mm-1,+dd).getDay()];
       dateHtml=`<div class="dd">${dd}</div><div class="dw">${mm}.${dd} ${wd}</div>`;
     }else dateHtml=`<div class="dd x">${String(m).padStart(2,'0')}月</div><div class="dw">IN MONTH</div>`;
-    el.innerHTML=`<div>${dateHtml}</div><div><div class="meta"><span class="tag"><i style="background:${c.c}"></i>${c.n}</span><span class="lv">${stars(n.l)}</span>${n.chk?'<span class="chk">要確認</span>':''}</div><h4>${n.t}</h4><p>${n.s}</p></div>`;
+    el.innerHTML=`<div>${dateHtml}</div><div><div class="meta">${(n.c==='eng'&&engTag(n.t))||`<span class="tag"><i style="background:${c.c}"></i>${c.n}</span>`}<span class="lv">${stars(n.l)}</span>${n.chk?'<span class="chk">要確認</span>':''}</div><h4>${n.t}</h4><p>${n.s}</p></div>`;
     box.appendChild(el);
   });
   monthsEl.appendChild(sec);
@@ -437,12 +495,12 @@ function applyFilter(){
   });
 }
 
-// top 10
+// top 12
 const tl=$('#topList');
 TOP.forEach(([id,label],i)=>{
   const n=NEWS.find(x=>x.id===id); const c=catOf(n.c);
   const el=document.createElement('div');el.className='tc rv';
-  el.innerHTML=`<span class="bar" style="background:${c.c}"></span><div class="rk">${String(i+1).padStart(2,'0')}</div><div><div class="dt">${n.d?('2026.'+n.d):('2026.'+String(n.m).padStart(2,'0'))} ・ ${c.n}</div><h3>${label}</h3><p>${n.s.replace(/<[^>]+>/g,'').slice(0,72)}${n.s.length>72?'…':''}</p></div>`;
+  el.innerHTML=`<span class="bar" style="background:${c.c}"></span><div class="rk">${String(i+1).padStart(2,'0')}</div><div><div class="dt">${n.d?('2026.'+n.d):('2026.'+String(n.m).padStart(2,'0'))} ・ ${c.n}</div><h3>${label}</h3><p>${(t=>t.length>72?t.slice(0,72)+'…':t)(n.s.replace(/<[^>]+>/g,''))}</p></div>`;
   el.onclick=()=>{active='all';fl.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.k==='all'));applyFilter();document.getElementById('n-'+id).scrollIntoView({behavior:'smooth',block:'center'})};
   tl.appendChild(el);
 });
@@ -451,6 +509,10 @@ TOP.forEach(([id,label],i)=>{
 const yl=$('#yrList');
 YEAR.forEach(y=>{const c=catOf(y.c);const el=document.createElement('div');el.className='yc rv';
   el.innerHTML=`<span class="tag"><i style="background:${c.c}"></i>${c.n}</span><h4>${y.t}</h4><p>${y.s}</p>${y.talk?`<div class="talk">💬 ${y.talk}</div>`:''}`;yl.appendChild(el)});
+
+// engine list (06): エンジンカテゴリ＋Bevy・Verse を日付順に。左にエンジン名タグ、本文はタイトルそのまま
+$('#engList').innerHTML=NEWS.filter(n=>n.c==='eng'||/Bevy|Verse/.test(n.t)).sort((a,b)=>sortKey(a)-sortKey(b))
+  .map(n=>`<li><span class="d">${n.d||String(n.m).padStart(2,'0')+'月'}</span>${engTag(n.t)||'<span class="tag etag">エンジン</span>'}<span>${n.t}</span></li>`).join('');
 
 // ---------- charts (SVG) ----------
 const tip=$('#tip');
@@ -541,20 +603,6 @@ document.querySelectorAll('.month').forEach(s=>mio.observe(s));
 (function(){const now=new Date(),party=new Date(2026,11,12),diff=Math.ceil((party-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
   const el=$('#cd');if(diff>0)el.textContent='あと '+diff+' 日';else if(diff===0)el.textContent='TODAY!';else el.textContent='12.12';})();
 
-// sparkles
-(function(){
-  const cv=$('#sparkle'),cx=cv.getContext('2d');let W,H,ps=[];
-  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function rs(){W=cv.width=cv.offsetWidth*devicePixelRatio;H=cv.height=cv.offsetHeight*devicePixelRatio;
-    ps=Array.from({length:Math.min(110,Math.floor(cv.offsetWidth/10))},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.6+.4)*devicePixelRatio,s:Math.random()*.25+.05,p:Math.random()*6.28}))}
-  rs();addEventListener('resize',rs);
-  function fr(t){cx.clearRect(0,0,W,H);ps.forEach(p=>{const a=.35+.65*Math.abs(Math.sin(p.p+t/900));
-    cx.fillStyle=`rgba(255,226,150,${a*.8})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.28);cx.fill();
-    if(p.r>1.6*devicePixelRatio){cx.strokeStyle=`rgba(255,240,200,${a*.4})`;cx.lineWidth=devicePixelRatio*.6;cx.beginPath();cx.moveTo(p.x-p.r*4,p.y);cx.lineTo(p.x+p.r*4,p.y);cx.moveTo(p.x,p.y-p.r*4);cx.lineTo(p.x,p.y+p.r*4);cx.stroke()}
-    if(!reduce){p.y-=p.s*devicePixelRatio;if(p.y<-10){p.y=H+10;p.x=Math.random()*W}}});
-    if(!reduce)requestAnimationFrame(fr)}
-  requestAnimationFrame(fr);
-})();
 </script>
 </body>
 </html>
